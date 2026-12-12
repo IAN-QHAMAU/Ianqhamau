@@ -50,7 +50,7 @@ function layout({ title, description, depth = 0, body, path = '' }) {
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="cursor" aria-hidden="true"><canvas class="cursor-trail"></canvas><span class="cursor-fly"></span><span class="cursor-label"></span></div>
+<div class="cursor" aria-hidden="true"><canvas class="cursor-trail"></canvas><span class="cursor-fly"><span class="cursor-mark">${MARK.replace(/"mk"/, '"mkc"').replace("url(#mk)", "url(#mkc)")}</span></span><span class="cursor-label"></span></div>
 ${header(r)}
 <main id="main">
 ${body}
@@ -137,6 +137,7 @@ function home() {
 
   const body = `
 <section class="hero">
+  <canvas class="hero-ripples" aria-hidden="true"></canvas>
   <div class="wrap hero-grid">
     <div>
       <h1 class="display reveal">I build websites and systems <span class="hl">that do real work.</span></h1>

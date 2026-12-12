@@ -130,6 +130,8 @@ if (cursor && fine.matches) {
   const size = () => { canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
   size(); addEventListener('resize', size);
 
+  const heroEl = document.querySelector('.hero');
+  const inHero = t => !!(heroEl && t && heroEl.contains(t));
   let x = -100, y = -100, fx = x, fy = y, lx = x, ly = y, running = false;
   const sparks = [];
   const COLORS = ['255,236,200', '246,201,138', '240,177,100', '228,140,78'];
@@ -163,11 +165,11 @@ if (cursor && fine.matches) {
     x = e.clientX; y = e.clientY;
     cursor.classList.remove('is-hidden');
     const d = Math.hypot(x - lx, y - ly);
-    if (d > 6) { spawn(x, y, Math.min(3, 1 + (d / 30) | 0), 0.5, 0.25); lx = x; ly = y; }
+    if (d > 6) { if (!inHero(e.target)) spawn(x, y, Math.min(3, 1 + (d / 30) | 0), 0.5, 0.25); lx = x; ly = y; }
     if (!running) { running = true; requestAnimationFrame(tick); }
   }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => cursor.classList.add('is-hidden'));
-  addEventListener('pointerdown', () => { cursor.classList.add('is-down'); spawn(x, y, 16, 2.6, 0.4); });
+  addEventListener('pointerdown', e => { cursor.classList.add('is-down'); if (!inHero(e.target)) spawn(x, y, 16, 2.6, 0.4); });
   addEventListener('pointerup', () => cursor.classList.remove('is-down'));
   document.addEventListener('pointerover', e => {
     const view = e.target.closest('[data-cursor]');
@@ -180,6 +182,87 @@ if (cursor && fine.matches) {
     if (view) label.textContent = `${view.dataset.cursor} →`;
     if (!wasLink && cursor.classList.contains('is-link')) spawn(x, y, 6, 1.2, 0.3);
   });
+}
+
+/* Hero ripples: the pointer sends rings across a faint dot field, like rain on dark water */
+const rippleCanvas = document.querySelector('.hero-ripples');
+if (rippleCanvas) {
+  const hero = rippleCanvas.parentElement;
+  const ctx = rippleCanvas.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const GAP = 30, SPEED = 0.32, WIDTH = 46;
+  let W = 0, H = 0, dots = [], ripples = [], visible = true, raf = 0, lastSpawn = 0, lastAmbient = 0, px = -1e4, py = -1e4;
+
+  const layout = () => {
+    const r = hero.getBoundingClientRect();
+    W = r.width; H = r.height;
+    rippleCanvas.width = W * dpr; rippleCanvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    dots = [];
+    const ox = (W % GAP) / 2, oy = (H % GAP) / 2;
+    for (let y = oy; y <= H; y += GAP) for (let x = ox; x <= W; x += GAP) dots.push(x, y);
+    if (still || !raf) draw(performance.now());
+  };
+  const add = (x, y, strength) => {
+    ripples.push({ x, y, t: performance.now(), s: strength });
+    if (ripples.length > 14) ripples.shift();
+    start();
+  };
+  const draw = now => {
+    ctx.clearRect(0, 0, W, H);
+    ripples = ripples.filter(r => Math.max(0, now - r.t) * SPEED < Math.hypot(W, H) * 0.75);
+    // rings
+    for (const r of ripples) {
+      const age = Math.max(0, now - r.t), rad = age * SPEED, a = Math.max(0, 1 - age / 2600) * 0.32 * r.s;
+      if (a <= 0.01) continue;
+      ctx.strokeStyle = `rgba(240,177,100,${a})`; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(r.x, r.y, rad, 0, 6.283); ctx.stroke();
+      if (rad > 26) { ctx.strokeStyle = `rgba(243,236,220,${a * 0.45})`; ctx.beginPath(); ctx.arc(r.x, r.y, rad - 22, 0, 6.283); ctx.stroke(); }
+    }
+    // dots, pushed outward as a wave front passes
+    for (let i = 0; i < dots.length; i += 2) {
+      let x = dots[i], y = dots[i + 1], lift = 0;
+      for (const r of ripples) {
+        const dx = x - r.x, dy = y - r.y, d = Math.hypot(dx, dy) || 1;
+        const age = Math.max(0, now - r.t), k = (d - age * SPEED) / WIDTH;
+        if (k < -3 || k > 3) continue;
+        const amp = Math.exp(-k * k) * Math.max(0, 1 - age / 2600) * r.s;
+        const push = Math.sin(k * 2.4) * 9 * amp;
+        x += (dx / d) * push; y += (dy / d) * push; lift += amp;
+      }
+      const near = Math.max(0, 1 - Math.hypot(x - px, y - py) / 140);
+      const alpha = Math.min(0.8, 0.06 + lift * 0.45 + near * 0.22);
+      ctx.fillStyle = lift > 0.08 ? `rgba(246,201,138,${alpha})` : `rgba(243,236,220,${alpha})`;
+      const sz = 2 + Math.min(2.8, lift * 2.4); ctx.fillRect(x - sz / 2, y - sz / 2, sz, sz);
+    }
+  };
+  const loop = now => {
+    raf = 0;
+    if (!visible || document.hidden) return;
+    if (now - lastAmbient > 2800) { lastAmbient = now; add(Math.random() * W, Math.random() * H, 0.55); }
+    draw(now);
+    raf = requestAnimationFrame(loop);
+  };
+  const start = () => { if (!still && !raf && visible) raf = requestAnimationFrame(loop); };
+
+  layout();
+  addEventListener('resize', layout);
+  if (!still) {
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; start(); }).observe(hero);
+    document.addEventListener('visibilitychange', start);
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect();
+      px = e.clientX - r.left; py = e.clientY - r.top;
+      const now = performance.now();
+      if (now - lastSpawn > 240) { lastSpawn = now; add(px, py, 0.6); }
+    }, { passive: true });
+    hero.addEventListener('pointerleave', () => { px = py = -1e4; });
+    hero.addEventListener('pointerdown', e => {
+      const r = hero.getBoundingClientRect();
+      add(e.clientX - r.left, e.clientY - r.top, 1.6);
+    });
+    start();
+  }
 }
 
 /* Illustrated Ian: eyes follow the pointer */
