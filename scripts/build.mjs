@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { profile, projects, lab, analyses, services, process, credentials, faq, aboutText } from '../data/site.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const MARK = `<svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="mk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6C98A"/><stop offset="1" stop-color="#E48C4E"/></linearGradient></defs><circle cx="20" cy="20" r="19" fill="url(#mk)"/><circle cx="20" cy="20" r="15.5" fill="none" stroke="#1A1308" stroke-opacity=".18"/><text x="19.2" y="26.5" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-weight="600" font-size="19" letter-spacing="-.5" fill="#1A1308">ik</text><circle cx="29" cy="11" r="2.2" fill="#0F1322"/></svg>`;
 const AVATAR = readFileSync(join(ROOT, 'src', 'avatar.svg'), 'utf8').trim();
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const host = url => url ? url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') : '';
@@ -66,7 +67,7 @@ function header(r) {
   return `<header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="${home}" aria-label="${esc(profile.name)}, home">
-      <span class="brand-mark" aria-hidden="true">IK</span>
+      <span class="brand-mark">${MARK}</span>
       <span class="brand-name">${esc(profile.name)}</span>
       <span class="brand-role">${esc(profile.role)}</span>
     </a>
@@ -89,7 +90,7 @@ function footer(r) {
   return `<footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <a class="brand" href="${home}"><span class="brand-mark" aria-hidden="true">IK</span><span class="brand-name">${esc(profile.name)}</span></a>
+      <a class="brand" href="${home}"><span class="brand-mark">${MARK}</span><span class="brand-name">${esc(profile.name)}</span></a>
       <p class="small" style="margin-top:.75rem">© 2026 · ${esc(profile.location)}</p>
     </div>
     <nav class="footer-links" aria-label="Elsewhere">
@@ -151,7 +152,7 @@ function home() {
       </div>
     </div>
     <div class="portrait reveal">
-      <figure class="print tilt-r"><div class="print-img"><img src="assets/img/ian-portrait.webp" alt="Portrait of Ian Kamau" width="1100" height="1294" fetchpriority="high" style="object-position:50% 18%"></div><figcaption class="print-cap"><span>Ian Kamau, Nairobi</span><span class="n" data-clock></span></figcaption></figure>
+      <figure class="print cutout"><div class="print-img"><img src="assets/img/ian-portrait-cut.webp" alt="Portrait of Ian Kamau" width="1300" height="1529" fetchpriority="high" style="object-position:50% 18%"></div><figcaption class="print-cap"><span>Ian Kamau, Nairobi</span><span class="n" data-clock></span></figcaption></figure>
       <a class="hello" href="#contact"><span class="hello-face">${AVATAR}</span><span class="hello-text"><strong>Habari, I\u2019m Ian.</strong><span>Got a project? Let\u2019s talk.</span></span></a>
     </div>
   </div>
@@ -213,7 +214,7 @@ function home() {
     <div class="about">
       <div class="about-visual reveal">
         <div class="illus"><img src="assets/img/illus/desk.svg" alt="Illustration of Ian working at a desk by a window, Nairobi skyline at dusk outside" loading="lazy" width="1000" height="1250"></div>
-        ${print('ian-speaking.webp', 'Ian speaking in a lecture hall', 'Speaking, lecture hall', '02', 'tilt-r about-feature', '50% 22%')}
+        ${print('ian-speaking.webp', 'Ian speaking in a lecture hall', 'Speaking, lecture hall', '02', 'about-feature', '50% 22%')}
       </div>
       <div class="about-copy">
         <p class="eyebrow" style="margin-bottom:1.5rem">About</p>
@@ -226,8 +227,8 @@ function home() {
           <div class="tags">${['Next.js', 'React', 'TypeScript', 'Python', 'Supabase', 'PostgreSQL', 'Paystack', 'Pandas', 'scikit-learn', 'Qiskit', 'R', 'SQL'].map(t => `<span class="tag">${t}</span>`).join('')}</div>
         </div>
         <div class="about-prints reveal">
-          ${print('ian-campus.webp', 'Ian on campus at the University of Nairobi', 'On campus, UoN', '01', 'tilt-l', '45% 30%')}
-          ${print('quantumke.webp', 'Ian at a QuantumKE event in Nairobi', 'QuantumKE', '03', 'tilt-r', '62% 40%')}
+          ${print('ian-campus.webp', 'Ian on campus at the University of Nairobi', 'On campus, UoN', '01', '', '45% 30%')}
+          ${print('quantumke.webp', 'Ian at a QuantumKE event in Nairobi', 'QuantumKE', '03', '', '62% 40%')}
         </div>
       </div>
     </div>
@@ -312,7 +313,7 @@ function home() {
           <a href="${profile.github}" ${ext}><span class="k">GitHub</span><span>IAN-QHAMAU ↗</span></a>
           <span><span class="k">Nairobi time</span><span data-clock></span></span>
         </div>
-        ${print('ian-portrait.webp', 'Portrait of Ian Kamau', 'Talk soon', 'IK', 'tilt-l contact-print', '50% 20%')}
+        ${print('ian-portrait-cut.webp', 'Portrait of Ian Kamau', 'Talk soon', 'IK', 'cutout contact-print', '50% 20%')}
       </div>
       <form class="form" id="enquiry" data-to="${profile.email}">
         <div class="form-row">
