@@ -197,7 +197,7 @@ function home() {
         </div>
       </div>
     </div>
-    <div class="work-grid" data-jelly>
+    <div class="work-grid">
       ${projects.map(workCard).join('\n      ')}
     </div>
   </div>
@@ -212,7 +212,7 @@ function home() {
       </div>
       <p class="body reveal">Most projects are one of these, or a mix. You don’t need a technical brief. Describe the problem and we work out the right tool together.</p>
     </div>
-    <div class="services" data-jelly>
+    <div class="services">
       ${services.map((s, i) => `<article class="service reveal">
         <span class="service-icon" aria-hidden="true">${ICONS[['web', 'systems', 'ai'][i]]}</span>
         <h3 class="h3">${esc(s.title)}</h3>
@@ -294,7 +294,7 @@ function home() {
       </div>
       <p class="body reveal">Four steps, and you see the work at each one.</p>
     </div>
-    <ol class="process" data-jelly>
+    <ol class="process">
       ${process.map(([t, d], i) => `<li class="step reveal"><span class="step-n">0${i + 1}</span><h3 class="h3">${esc(t)}</h3><p class="body">${esc(d)}</p></li>`).join('\n      ')}
     </ol>
   </div>
@@ -309,7 +309,7 @@ function home() {
       </div>
       <p class="body reveal">Smaller builds where I try out ideas, and data analyses that start with a question.</p>
     </div>
-    <div class="mini-grid" data-jelly>
+    <div class="mini-grid">
       ${lab.filter(l => l.id !== 'countdown').map(l => `<article class="mini reveal">
         <div class="mini-thumb"><img src="assets/img/${l.image}" alt="${esc(l.title)}" loading="lazy" decoding="async"></div>
         <span class="eyebrow">${esc(l.kind)}</span>

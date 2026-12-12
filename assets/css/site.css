@@ -567,8 +567,6 @@ html.is-intro-out .intro-inner { transform: translateY(-40px) scale(.94); opacit
 @keyframes sw { 50% { opacity: .2; } }
 @media (max-width: 860px) { .header-inner { gap: .6rem; } }
 
-/* Jelly scroll: grids lean and stretch with scroll speed, then settle */
-[data-jelly] { transform: skewY(var(--jelly-skew, 0deg)) scaleY(var(--jelly-scale, 1)); transform-origin: 50% 50%; will-change: transform; }
 
 /* Toolbox: chips that fall and can be thrown */
 .toybox { position: relative; height: clamp(360px, 38vw, 420px); border-radius: 28px; border: 1px solid var(--line); overflow: hidden; touch-action: pan-y;

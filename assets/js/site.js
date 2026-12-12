@@ -343,25 +343,6 @@ if (avatars.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   }, { passive: true });
 }
 
-/* Jelly scroll: grids lean into the scroll and wobble back into place when it stops */
-const jellies = [...document.querySelectorAll('[data-jelly]')];
-if (jellies.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  let lastY = scrollY, skew = 0, vel = 0, raf = 0;
-  const frame = () => {
-    const y = scrollY, speed = y - lastY; lastY = y;
-    const target = Math.max(-7, Math.min(7, speed * 0.16));
-    vel += (target - skew) * 0.14; vel *= 0.72; skew += vel;   // a spring, so it overshoots a little and settles
-    const s = Math.abs(skew) < 0.01 ? 0 : skew;
-    jellies.forEach(el => {
-      const r = el.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > innerHeight) return;
-      el.style.setProperty('--jelly-skew', `${s.toFixed(3)}deg`);
-      el.style.setProperty('--jelly-scale', (1 + Math.abs(s) * 0.012).toFixed(4));
-    });
-    raf = (Math.abs(skew) > 0.01 || Math.abs(vel) > 0.01 || speed) ? requestAnimationFrame(frame) : 0;
-  };
-  addEventListener('scroll', () => { if (!raf) { lastY = lastY || scrollY; raf = requestAnimationFrame(frame); } }, { passive: true });
-}
 
 /* Toolbox: press drop and the chips fall with real physics. Grab and throw them; put them back after. */
 const toybox = document.querySelector('[data-toybox]');
