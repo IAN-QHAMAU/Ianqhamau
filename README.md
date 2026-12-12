@@ -2,7 +2,7 @@
 
 Developer & data scientist in Nairobi. Websites, systems and AI tools.
 
-**Live:** https://ian-kamau-portfolio.vercel.app
+**Live:** https://ianqhamau.vercel.app
 
 ## How it is built
 

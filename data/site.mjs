@@ -14,7 +14,7 @@ export const profile = {
   whatsapp: 'https://wa.me/254728239698',
   github: 'https://github.com/IAN-QHAMAU',
   linkedin: 'https://www.linkedin.com/in/ian-kamau-ai',
-  siteUrl: 'https://ian-kamau-portfolio.vercel.app',
+  siteUrl: 'https://ianqhamau.vercel.app',
   education: 'BSc Data Science, University of Nairobi',
 };
 
