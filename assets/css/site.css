@@ -499,8 +499,11 @@ fieldset.field { border: 0; padding: 0; }
 .contact-print .print-img { aspect-ratio: 4 / 5; }
 @media (max-width: 979px) { .about-feature { width: 90%; margin-top: -2rem; } .contact-print { display: none; } }
 
-/* Cut-out portrait: no studio backdrop, lantern glow behind */
-.print.cutout { isolation: isolate; }
-.print.cutout::before { content: ''; position: absolute; z-index: -1; inset: 4% 2% 14%; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(240,177,100,.42), rgba(240,177,100,.14) 55%, transparent 100%); filter: blur(8px); }
-.print.cutout .print-img { --fade-x: linear-gradient(#000, #000); --fade-y: linear-gradient(to bottom, #000 68%, transparent 98%); }
+/* Portrait: the photo untouched, with an offset amber line frame */
+.print.plain .print-img { -webkit-mask-image: none; mask-image: none; border-radius: 22px; overflow: visible; }
+.print.plain .print-img img { border-radius: 22px; position: relative; z-index: 1; box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); }
+.print.plain .print-img::after { content: ''; position: absolute; inset: 0; transform: translate(16px, 16px); border: 1.5px solid rgba(240,177,100,.6); border-radius: 24px; pointer-events: none; }
+.print.plain:hover .print-img img { transform: none; }
+.print.plain .print-cap { margin-top: 0; padding: 1.6rem .3rem 0; }
+.contact-print.plain .print-img::after { transform: translate(11px, 11px); }
+@media (max-width: 640px) { .print-cap { font-size: .82rem; padding-left: 8%; padding-right: 8%; } .print.plain .print-img::after { transform: translate(10px, 10px); } }

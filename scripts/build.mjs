@@ -152,7 +152,7 @@ function home() {
       </div>
     </div>
     <div class="portrait reveal">
-      <figure class="print cutout"><div class="print-img"><img src="assets/img/ian-portrait-cut.webp" alt="Portrait of Ian Kamau" width="1300" height="1529" fetchpriority="high" style="object-position:50% 18%"></div><figcaption class="print-cap"><span>Ian Kamau, Nairobi</span><span class="n" data-clock></span></figcaption></figure>
+      <figure class="print plain"><div class="print-img"><img src="assets/img/ian-portrait.webp" alt="Portrait of Ian Kamau" width="1300" height="1529" fetchpriority="high" style="object-position:50% 18%"></div><figcaption class="print-cap"><span>Ian Kamau, Nairobi</span><span class="n" data-clock></span></figcaption></figure>
       <a class="hello" href="#contact"><span class="hello-face">${AVATAR}</span><span class="hello-text"><strong>Habari, I\u2019m Ian.</strong><span>Tell me what you\u2019re building.</span></span></a>
     </div>
   </div>
@@ -313,7 +313,7 @@ function home() {
           <a href="${profile.github}" ${ext}><span class="k">GitHub</span><span>IAN-QHAMAU ↗</span></a>
           <span><span class="k">Nairobi time</span><span data-clock></span></span>
         </div>
-        ${print('ian-portrait-cut.webp', 'Portrait of Ian Kamau', 'Talk soon', 'IK', 'cutout contact-print', '50% 20%')}
+        ${print('ian-portrait.webp', 'Portrait of Ian Kamau', 'Talk soon', 'IK', 'plain contact-print', '50% 20%')}
       </div>
       <form class="form" id="enquiry" data-to="${profile.email}">
         <div class="form-row">
