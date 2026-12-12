@@ -3,12 +3,13 @@
  * Run: npm run pages   (no dependencies, plain Node 18+)
  * Output is committed, so the site deploys as static files with no build step.
  */
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { profile, projects, lab, analyses, services, process, credentials, faq } from '../data/site.mjs';
+import { profile, projects, lab, analyses, services, process, credentials, faq, aboutText } from '../data/site.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const AVATAR = readFileSync(join(ROOT, 'src', 'avatar.svg'), 'utf8').trim();
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const host = url => url ? url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') : '';
 const ext = 'target="_blank" rel="noopener noreferrer"';
@@ -24,7 +25,7 @@ const ICONS = {
 
 function layout({ title, description, depth = 0, body, path = '' }) {
   const r = depth ? '../'.repeat(depth) : '';
-  const fullTitle = title ? `${title} — ${profile.name}` : `${profile.name} — Websites, systems and AI tools, built in Nairobi`;
+  const fullTitle = title ? `${title} — ${profile.name}` : `${profile.name} — Developer and data scientist, Nairobi`;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -33,7 +34,7 @@ function layout({ title, description, depth = 0, body, path = '' }) {
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="author" content="${esc(profile.name)}">
-<meta name="theme-color" content="#0B0C0B">
+<meta name="theme-color" content="#0F1322">
 <link rel="canonical" href="${profile.siteUrl}/${path}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(fullTitle)}">
@@ -43,11 +44,12 @@ function layout({ title, description, depth = 0, body, path = '' }) {
 <link rel="icon" href="${r}favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${r}assets/css/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"><span class="cursor-label"></span></span></div>
 ${header(r)}
 <main id="main">
 ${body}
@@ -91,11 +93,11 @@ function footer(r) {
       <p class="small" style="margin-top:.75rem">© 2026 · ${esc(profile.location)}</p>
     </div>
     <nav class="footer-links" aria-label="Elsewhere">
-      <a href="mailto:${profile.email}">Email</a>
+      <a href="mailto:${profile.email}">${profile.email}</a>
+      <a href="${profile.tel}">${profile.phone}</a>
+      <a href="${profile.whatsapp}" ${ext}>WhatsApp</a>
       <a href="${profile.linkedin}" ${ext}>LinkedIn</a>
       <a href="${profile.github}" ${ext}>GitHub</a>
-      <a href="${home}#work">Work</a>
-      <a href="${home}#contact">Start a project</a>
     </nav>
   </div>
 </footer>`;
@@ -111,7 +113,7 @@ function media(p, r, { badge = true } = {}) {
 }
 
 function workCard(p) {
-  return `<a class="work-card reveal" href="work/${p.id}.html" data-category="${p.category}">
+  return `<a class="work-card reveal" href="work/${p.id}.html" data-category="${p.category}" data-cursor="View">
   ${media(p, '')}
   <div class="work-body">
     <div class="work-meta"><span class="eyebrow">${esc(p.type)}</span><span class="eyebrow">${p.year}</span></div>
@@ -128,39 +130,37 @@ function workCard(p) {
 /* ------------------------------------------------------------ home */
 
 function home() {
-  const clients = projects.filter(p => p.live && /Client/.test(p.type));
   const counts = Object.fromEntries(Object.keys(CATS).map(k => [k, projects.filter(p => p.category === k).length]));
+  const print = (src, alt, cap, n, cls = '', pos = '50% 30%') =>
+    `<figure class="print ${cls}"><div class="print-img"><img src="assets/img/${src}" alt="${esc(alt)}" decoding="async" style="object-position:${pos}"></div><figcaption class="print-cap"><span>${esc(cap)}</span><span class="n">${n}</span></figcaption></figure>`;
 
   const body = `
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <a class="availability reveal" href="#contact"><span class="dot" aria-hidden="true"></span>Taking on new projects for 2027</a>
-      <h1 class="display reveal">I build websites, systems and AI tools <span class="soft">that people</span> <span class="hl">actually use.</span></h1>
-      <p class="lead reveal">I’m Ian, a developer and data scientist in Nairobi. I help organisations, schools and growing businesses replace paperwork, WhatsApp threads and spreadsheets with software that is fast, secure and built for phones.</p>
+      <a class="availability reveal" href="#contact"><span class="dot" aria-hidden="true"></span>Available for new projects</a>
+      <h1 class="display reveal">Websites, systems and AI tools, <span class="hl">built in Nairobi.</span></h1>
+      <p class="lead reveal">I’m Ian Kamau, a developer and data scientist. I work with schools, organisations and small businesses, from the first conversation through launch and after.</p>
       <div class="btn-row reveal">
         <a class="btn btn-accent" href="#contact">Start a project <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="#work">See the work</a>
+        <a class="btn btn-ghost" href="#work">See my work</a>
       </div>
       <div class="hero-proof reveal">
-        <span><strong>${clients.length} client sites</strong> live in production</span><span class="sep" aria-hidden="true"></span>
-        <span><strong>M-Pesa</strong> payments</span><span class="sep" aria-hidden="true"></span>
-        <span><strong>AI</strong> that works offline</span>
+        <span><strong>Two client sites</strong> in production</span><span class="sep" aria-hidden="true"></span>
+        <span><strong>Paystack</strong> and M-Pesa</span><span class="sep" aria-hidden="true"></span>
+        <span><strong>BSc Data Science</strong>, UoN</span>
       </div>
     </div>
-    <figure class="portrait reveal">
-      <div class="portrait-frame"><img src="assets/img/ian-portrait.webp" alt="Portrait of Ian Kamau" width="1100" height="1294" fetchpriority="high"></div>
-      <figcaption class="portrait-card">
-        <span><span class="h4">${esc(profile.name)}</span><br><span class="small">${esc(profile.role)} · Nairobi</span></span>
-        <span class="small" data-clock></span>
-      </figcaption>
-    </figure>
+    <div class="portrait reveal">
+      <figure class="print tilt-r"><div class="print-img"><img src="assets/img/ian-portrait.webp" alt="Portrait of Ian Kamau" width="1100" height="1294" fetchpriority="high" style="object-position:50% 18%"></div><figcaption class="print-cap"><span>Ian Kamau, Nairobi</span><span class="n" data-clock></span></figcaption></figure>
+      <a class="hello" href="#contact"><span class="hello-face">${AVATAR}</span><span class="hello-text"><strong>Habari, I\u2019m Ian.</strong><span>Got a project? Let\u2019s talk.</span></span></a>
+    </div>
   </div>
 </section>
 
 <div class="strip">
   <div class="wrap strip-inner">
-    <span class="eyebrow">Live and in use</span>
+    <span class="eyebrow">Live now</span>
     <div class="strip-items">
       ${projects.filter(p => p.live).map(p => `<a href="${p.live}" ${ext}>${esc(p.title)}<span>${/Client/.test(p.type) ? 'client' : 'live'}</span></a>`).join('\n      ')}
     </div>
@@ -172,10 +172,10 @@ function home() {
     <div class="section-head">
       <div>
         <p class="eyebrow">Selected work</p>
-        <h2 class="h2 reveal">Real problems, shipped and running.</h2>
+        <h2 class="h2 reveal">Projects</h2>
       </div>
       <div>
-        <p class="body reveal" style="margin-bottom:1.5rem">Each project starts with how people actually work, then removes the slow, manual part. Filter by what you need.</p>
+        <p class="body reveal" style="margin-bottom:1.5rem">Client sites, products and experiments I designed and built. Filter by the kind of work you need.</p>
         <div class="filter" role="group" aria-label="Filter projects">
           <button class="chip" type="button" data-filter="all" aria-pressed="true">All<span class="count">${projects.length}</span></button>
           ${Object.entries(CATS).map(([k, v]) => `<button class="chip" type="button" data-filter="${k}" aria-pressed="false">${v}<span class="count">${counts[k]}</span></button>`).join('\n          ')}
@@ -192,10 +192,10 @@ function home() {
   <div class="wrap">
     <div class="section-head">
       <div>
-        <p class="eyebrow">What I can build for you</p>
-        <h2 class="h2 reveal">From a first website to the system that runs your day.</h2>
+        <p class="eyebrow">What I do</p>
+        <h2 class="h2 reveal">Three kinds of work</h2>
       </div>
-      <p class="body reveal">Bring me the problem, not a spec. If it costs you time every week, there is usually a simple piece of software that fixes it.</p>
+      <p class="body reveal">Most projects are one of these, or a mix. You don’t need a technical brief. Describe the problem and we work out the right tool together.</p>
     </div>
     <div class="services">
       ${services.map((s, i) => `<article class="service reveal">
@@ -203,8 +203,34 @@ function home() {
         <h3 class="h3">${esc(s.title)}</h3>
         <p class="body">${esc(s.text)}</p>
         <ul class="service-list">${s.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-        <div class="service-proof"><span class="eyebrow">See</span>${s.proof.map(([t, h]) => `<a class="link" href="${h.replace('index.html#data', '#more')}">${esc(t)}</a>`).join('')}</div>
+        <div class="service-proof"><span class="eyebrow">See</span>${s.proof.map(([t, h]) => `<a class="link" href="${h.replace('index.html', '')}">${esc(t)}</a>`).join('')}</div>
       </article>`).join('\n      ')}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about" style="padding-top:0">
+  <div class="wrap">
+    <div class="about">
+      <div class="about-visual reveal">
+        <div class="illus"><img src="assets/img/illus/desk.svg" alt="Illustration of Ian working at a desk by a window, Nairobi skyline at dusk outside" loading="lazy" width="1000" height="1250"></div>
+        ${print('ian-speaking.webp', 'Ian speaking in a lecture hall', 'Speaking, lecture hall', '02', 'tilt-r about-feature', '50% 22%')}
+      </div>
+      <div class="about-copy">
+        <p class="eyebrow" style="margin-bottom:1.5rem">About</p>
+        <p class="about-text reveal">${esc(aboutText)}</p>
+        <dl class="creds reveal">
+          ${credentials.map(([k, v]) => `<div class="cred"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('\n          ')}
+        </dl>
+        <div class="stack-line reveal">
+          <p class="eyebrow" style="margin-bottom:.8rem">Tools I use</p>
+          <div class="tags">${['Next.js', 'React', 'TypeScript', 'Python', 'Supabase', 'PostgreSQL', 'Paystack', 'Pandas', 'scikit-learn', 'Qiskit', 'R', 'SQL'].map(t => `<span class="tag">${t}</span>`).join('')}</div>
+        </div>
+        <div class="about-prints reveal">
+          ${print('ian-campus.webp', 'Ian on campus at the University of Nairobi', 'On campus, UoN', '01', 'tilt-l', '45% 30%')}
+          ${print('quantumke.webp', 'Ian at a QuantumKE event in Nairobi', 'QuantumKE', '03', 'tilt-r', '62% 40%')}
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -213,10 +239,10 @@ function home() {
   <div class="wrap">
     <div class="section-head">
       <div>
-        <p class="eyebrow">How we would work</p>
-        <h2 class="h2 reveal">Clear steps. No surprises.</h2>
+        <p class="eyebrow">Working together</p>
+        <h2 class="h2 reveal">How a project runs</h2>
       </div>
-      <p class="body reveal">You always know what is being built, what it will do and what happens next.</p>
+      <p class="body reveal">Four steps, and you see the work at each one.</p>
     </div>
     <ol class="process">
       ${process.map(([t, d], i) => `<li class="step reveal"><span class="step-n">0${i + 1}</span><h3 class="h3">${esc(t)}</h3><p class="body">${esc(d)}</p></li>`).join('\n      ')}
@@ -224,37 +250,14 @@ function home() {
   </div>
 </section>
 
-<section class="section" id="about" style="padding-top:0">
-  <div class="wrap about">
-    <div class="about-photos reveal">
-      <figure class="tall"><img src="assets/img/ian-campus.webp" alt="Ian Kamau on campus at the University of Nairobi" loading="lazy" width="1000" height="1000" style="object-position:45% 30%"></figure>
-      <figure class="sq"><img src="assets/img/ian-speaking.webp" alt="Ian speaking in a lecture hall" loading="lazy" width="1300" height="1548" style="object-position:50% 25%"></figure>
-      <figure class="sq"><img src="assets/img/quantumke.webp" alt="Ian at a QuantumKE event in Nairobi" loading="lazy" width="1500" height="1284" style="object-position:62% 40%"></figure>
-    </div>
-    <div class="about-copy">
-      <p class="eyebrow" style="margin-bottom:1.1rem">About</p>
-      <h2 class="h2 reveal">I care about why it works, and how it fails.</h2>
-      <p class="reveal">I’m a Data Science student at the University of Nairobi who builds for the web from front to back. I’ve built donation flows and booking systems for clients, a past-paper platform for students, a real-time quiz game, and an offline AI assistant that helps farmers triage sick livestock in Swahili.</p>
-      <p class="reveal">I don’t stop at making something work. I want to know how it can break, how to make it safer, and whether it actually solved the problem. That means mobile-first design for people on limited data, payments checked on the server, and access rules enforced in the database.</p>
-      <dl class="creds reveal">
-        ${credentials.map(([k, v]) => `<div class="cred"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('\n        ')}
-      </dl>
-      <div class="stack-line reveal">
-        <p class="eyebrow" style="margin-bottom:.8rem">Toolkit</p>
-        <div class="tags">${['Next.js', 'React', 'TypeScript', 'Python', 'Supabase', 'PostgreSQL', 'Paystack', 'Pandas', 'scikit-learn', 'Qiskit', 'R', 'SQL'].map(t => `<span class="tag">${t}</span>`).join('')}</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="more" style="padding-top:0">
+<section class="section" id="data" style="padding-top:0">
   <div class="wrap">
     <div class="section-head">
       <div>
         <p class="eyebrow">Also built</p>
-        <h2 class="h2 reveal">Experiments and data analyses.</h2>
+        <h2 class="h2 reveal">Experiments and analyses</h2>
       </div>
-      <p class="body reveal">Smaller builds where I test ideas, plus analyses that start with a question and end with what to do about it.</p>
+      <p class="body reveal">Smaller builds where I try out ideas, and data analyses that start with a question.</p>
     </div>
     <div class="mini-grid">
       ${lab.filter(l => l.id !== 'countdown').map(l => `<article class="mini reveal">
@@ -279,9 +282,9 @@ function home() {
 <section class="section" id="faq" style="padding-top:0">
   <div class="wrap faq-wrap">
     <div>
-      <p class="eyebrow" style="margin-bottom:1.1rem">Questions</p>
-      <h2 class="h2 reveal">Before we talk.</h2>
-      <p class="body reveal" style="margin-top:1rem">Something else on your mind? <a class="link" href="#contact">Ask me directly.</a></p>
+      <p class="eyebrow" style="margin-bottom:1.1rem">FAQ</p>
+      <h2 class="h2 reveal">Common questions</h2>
+      <p class="body reveal" style="margin-top:1rem">Anything else, <a class="link" href="#contact">just ask</a>.</p>
     </div>
     <div class="faq reveal">
       ${faq.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(q)}<span class="plus" aria-hidden="true"></span></summary><p>${esc(a)}</p></details>`).join('\n      ')}
@@ -291,22 +294,31 @@ function home() {
 
 <section class="section" id="contact" style="padding-top:0">
   <div class="wrap">
+    <div class="scene reveal">
+      <img src="assets/img/illus/rooftop.svg" alt="Illustration of Ian working on a laptop on a Nairobi rooftop at dusk" loading="lazy" width="1600" height="800">
+      <div class="scene-copy">
+        <p class="eyebrow accent" style="margin-bottom:.9rem">Contact</p>
+        <h2 class="h2">Have a project in mind?</h2>
+        <p>Send a few lines about what you need. I’ll reply with questions or a short plan.</p>
+      </div>
+    </div>
     <div class="contact">
       <div class="contact-copy">
-        <p class="eyebrow accent" style="margin-bottom:1.1rem">Start a project</p>
-        <h2 class="h1">Tell me what’s slowing you down.</h2>
-        <p class="lead">A few lines are enough. I\u2019ll come back with questions or a simple plan of what I would build.</p>
+        <h3 class="h3" style="margin-bottom:1.5rem">Reach me directly</h3>
         <div class="contact-direct">
           <a href="mailto:${profile.email}"><span class="k">Email</span><span>${profile.email}</span></a>
+          <a href="${profile.tel}"><span class="k">Phone</span><span>${profile.phone}</span></a>
+          <a href="${profile.whatsapp}" ${ext}><span class="k">WhatsApp</span><span>Message me ↗</span></a>
           <a href="${profile.linkedin}" ${ext}><span class="k">LinkedIn</span><span>ian-kamau-ai ↗</span></a>
           <a href="${profile.github}" ${ext}><span class="k">GitHub</span><span>IAN-QHAMAU ↗</span></a>
-          <span><span class="k">Local time</span><span data-clock></span></span>
+          <span><span class="k">Nairobi time</span><span data-clock></span></span>
         </div>
+        ${print('ian-portrait.webp', 'Portrait of Ian Kamau', 'Talk soon', 'IK', 'tilt-l contact-print', '50% 20%')}
       </div>
       <form class="form" id="enquiry" data-to="${profile.email}">
         <div class="form-row">
-          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required placeholder="Jane Wanjiru"></div>
-          <div class="field"><label for="f-org">Organisation</label><input id="f-org" name="org" autocomplete="organization" placeholder="School, business or NGO"></div>
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="f-org">Organisation (optional)</label><input id="f-org" name="org" autocomplete="organization"></div>
         </div>
         <fieldset class="field">
           <legend>What do you need?</legend>
@@ -314,10 +326,10 @@ function home() {
             ${['A website', 'Online forms or admissions', 'Payments (M-Pesa)', 'A booking or records system', 'A dashboard', 'An AI feature', 'Not sure yet'].map((n, i) => `<input type="checkbox" id="n${i}" name="need" value="${esc(n)}"><label for="n${i}">${esc(n)}</label>`).join('')}
           </div>
         </fieldset>
-        <div class="field"><label for="f-msg">What should it do?</label><textarea id="f-msg" name="message" rows="5" required placeholder="We take admissions on paper and track fees in a notebook. We’d like parents to apply and pay online…"></textarea></div>
+        <div class="field"><label for="f-msg">Tell me about it</label><textarea id="f-msg" name="message" rows="5" required placeholder="For example: we take admissions on paper and track fees in a notebook. We’d like parents to apply and pay online."></textarea></div>
         <div class="form-foot">
-          <p class="form-note">Opens your email app with this message ready to send. Nothing is stored on this site.</p>
-          <button class="btn btn-accent" type="submit">Send enquiry <span class="arrow" aria-hidden="true">→</span></button>
+          <p class="form-note">This opens your email app with the message filled in. Nothing is stored on this site.</p>
+          <button class="btn btn-accent" type="submit">Send <span class="arrow" aria-hidden="true">→</span></button>
         </div>
       </form>
     </div>
@@ -326,7 +338,7 @@ function home() {
 
   return layout({
     title: '',
-    description: 'Ian Kamau is a developer and data scientist in Nairobi who builds websites, systems and AI tools for organisations, schools and growing businesses.',
+    description: 'Ian Kamau is a developer and data scientist in Nairobi who builds websites, systems and AI tools for schools, organisations and small businesses.',
     body,
   });
 }
@@ -396,7 +408,7 @@ function notFound() {
   return layout({
     title: 'Page not found',
     description: 'This page does not exist.',
-    body: `<section class="wrap lost"><div><p class="eyebrow accent">404</p><h1 class="h1">This page doesn’t exist.</h1><p class="lead" style="margin-inline:auto">It may have moved. The work is still here.</p><div class="btn-row"><a class="btn btn-accent" href="/">Go home</a><a class="btn btn-ghost" href="/#work">See the work</a></div></div></section>`,
+    body: `<section class="wrap lost"><div><div class="lost-face">${AVATAR}</div><p class="eyebrow accent">404</p><h1 class="h1">This page doesn’t exist.</h1><p class="lead" style="margin-inline:auto">It may have moved. The work is still here.</p><div class="btn-row"><a class="btn btn-accent" href="/">Go home</a><a class="btn btn-ghost" href="/#work">See the work</a></div></div></section>`,
   });
 }
 

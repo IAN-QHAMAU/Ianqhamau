@@ -9,6 +9,9 @@ export const profile = {
   location: 'Nairobi, Kenya',
   timezone: 'Africa/Nairobi',
   email: 'kamauian118@gmail.com',
+  phone: '0728 239 698',
+  tel: 'tel:+254728239698',
+  whatsapp: 'https://wa.me/254728239698',
   github: 'https://github.com/IAN-QHAMAU',
   linkedin: 'https://www.linkedin.com/in/ian-kamau-ai',
   siteUrl: 'https://ian-kamau-portfolio.vercel.app',
@@ -354,35 +357,38 @@ export const analyses = [
 
 export const services = [
   {
-    title: 'Websites that do a job',
-    text: 'Clear, fast, mobile-first sites for organisations, schools and small businesses, with forms and M-Pesa or card payments built in.',
-    items: ['Information architecture', 'Online forms and admissions', 'Paystack / M-Pesa payments', 'Domain and deployment'],
-    proof: [['Roy Ndung’u Foundation', 'work/roy-ndungu-foundation.html'], ['Shee Digital', 'work/shee-digital.html']],
+    title: 'Websites',
+    text: 'Sites for schools, organisations and small businesses. Clear structure, quick on phones, with forms and payments where you need them.',
+    items: ['Structure and copy that make sense to visitors', 'Online forms and admissions', 'Paystack and M-Pesa payments', 'Domain, hosting and launch'],
+    proof: [['Roy Ndung\u2019u Foundation', 'work/roy-ndungu-foundation.html'], ['Shee Digital', 'work/shee-digital.html']],
   },
   {
-    title: 'Systems and internal tools',
-    text: 'Software that replaces the spreadsheet, the notebook and the WhatsApp thread: bookings, records, dashboards and real-time apps.',
-    items: ['Logins and roles', 'Databases with access rules', 'Automated emails and webhooks', 'Admin panels'],
+    title: 'Systems and tools',
+    text: 'Booking, records and admin tools that take over work currently done on paper, in spreadsheets or over WhatsApp.',
+    items: ['Logins and roles for staff', 'Databases with access rules', 'Automatic emails and confirmations', 'Admin panels your team can use'],
     proof: [['UnitVault', 'work/unitvault.html'], ['THE 14', 'work/the-14.html']],
   },
   {
     title: 'Data and AI',
-    text: 'Analysis that ends in a decision, and AI features designed so people can rely on them: clear rules, checked outputs, safe failures.',
-    items: ['Exploratory analysis and reports', 'Dashboards', 'Language and vision models', 'Evaluation'],
-    proof: [['Mifugo AI', 'work/mifugo-ai.html'], ['Data analyses', 'index.html#data']],
+    text: 'Analysis of the data you already have, and AI features with clear rules about what they may and may not decide.',
+    items: ['Reports that end in a recommendation', 'Dashboards', 'Language and image models', 'Testing how a model fails'],
+    proof: [['Mifugo AI', 'work/mifugo-ai.html'], ['Analyses', 'index.html#data']],
   },
 ];
 
 export const process = [
-  ['Understand', 'I start by learning how you work today and what is costing you time or money. No quote until I understand the problem.'],
-  ['Map', 'A simple plan of screens and steps that you can react to before anything is built.'],
-  ['Build', 'Short rounds with something working to look at each week. Mobile-first, tested and secure by default.'],
-  ['Hand over', 'You get the code, the logins and a short guide your team can follow. I stay reachable for fixes.'],
+  ['Understand', 'We talk about how things work today and where time or money is lost. I don\u2019t quote until I understand the problem.'],
+  ['Plan', 'I send a short written plan with the screens and steps, so you can change it before anything is built.'],
+  ['Build', 'I build in short rounds and show you working progress each week, tested on phones.'],
+  ['Hand over', 'You get the code, the logins and a short guide for your team. I\u2019m still reachable for fixes afterwards.'],
 ];
 
 /* ------------------------------------------------------------------ */
 /* CREDIBILITY + FAQ                                                  */
 /* ------------------------------------------------------------------ */
+
+export const aboutText =
+  'Ian is currently a Data Science student at the University of Nairobi. His work spans technology, building for the web from front to back, design, and storytelling, combining these skills to create meaningful solutions with software. He values clear communication and is particularly interested in thoughtful interfaces, the details behind how things work, and the space where data, intelligence, and technology meet. Outside of building, he is on a side quest to unlock perfect pitch, trying to hear a note and immediately know its government-issued name.';
 
 export const credentials = [
   ['University of Nairobi', 'BSc Data Science'],
@@ -392,7 +398,7 @@ export const credentials = [
 ];
 
 export const faq = [
-  ['Do you work with small organisations, schools and new businesses?', 'Yes, that is most of my work. I like projects where a simple, well-built system saves real hours every week. Starting small is fine. We can begin with one thing that matters and grow from there.'],
+  ['Do you work with small organisations, schools and new businesses?', 'Yes. Small teams often gain the most from a simple, well-built system. We can start with the one thing that matters most and add to it later.'],
   ['Can you take payments by M-Pesa?', 'Yes. I integrate Paystack, which supports M-Pesa and cards, and every payment is verified on the server before it counts.'],
   ['How do we start?', 'A short call or a message. I ask how you work today and what is slowing you down, then send a simple written plan of what I would build. No commitment until you are happy with the plan.'],
   ['Who owns the website or system?', 'You do. You get the code, the accounts and a short guide your team can follow.'],
