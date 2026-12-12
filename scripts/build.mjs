@@ -50,7 +50,7 @@ function layout({ title, description, depth = 0, body, path = '' }) {
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"><span class="cursor-label"></span></span></div>
+<div class="cursor" aria-hidden="true"><canvas class="cursor-trail"></canvas><span class="cursor-fly"></span><span class="cursor-label"></span></div>
 ${header(r)}
 <main id="main">
 ${body}

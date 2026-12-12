@@ -117,37 +117,68 @@ if (tocLinks.length && 'IntersectionObserver' in window) {
   map.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
 }
 
-/* Custom cursor: amber dot + trailing ring, grows over links, "View" over project cards */
+/* Firefly cursor: a glowing ember that sheds sparks as it moves, bursts on click, labels project cards */
 const cursor = document.querySelector('.cursor');
 const fine = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
 if (cursor && fine.matches) {
   document.documentElement.classList.add('has-cursor');
-  const dot = cursor.querySelector('.cursor-dot');
-  const ring = cursor.querySelector('.cursor-ring');
+  const fly = cursor.querySelector('.cursor-fly');
   const label = cursor.querySelector('.cursor-label');
-  let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
-  addEventListener('pointermove', e => {
-    mx = e.clientX; my = e.clientY;
-    dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
-    cursor.classList.remove('is-hidden');
-  }, { passive: true });
-  document.addEventListener('pointerleave', () => cursor.classList.add('is-hidden'));
-  addEventListener('pointerdown', () => cursor.classList.add('is-down'));
-  addEventListener('pointerup', () => cursor.classList.remove('is-down'));
-  const loop = () => {
-    rx += (mx - rx) * 0.2; ry += (my - ry) * 0.2;
-    ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-    requestAnimationFrame(loop);
+  const canvas = cursor.querySelector('.cursor-trail');
+  const ctx = canvas.getContext('2d');
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const size = () => { canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  size(); addEventListener('resize', size);
+
+  let x = -100, y = -100, fx = x, fy = y, lx = x, ly = y, running = false;
+  const sparks = [];
+  const COLORS = ['255,236,200', '246,201,138', '240,177,100', '228,140,78'];
+  const spawn = (px, py, n, speed, up) => {
+    for (let i = 0; i < n && sparks.length < 90; i++) {
+      const a = Math.random() * Math.PI * 2, v = (0.2 + Math.random()) * speed;
+      sparks.push({ x: px, y: py, vx: Math.cos(a) * v, vy: Math.sin(a) * v - up, r: 0.8 + Math.random() * 1.8,
+        life: 1, decay: 0.012 + Math.random() * 0.02, c: COLORS[(Math.random() * COLORS.length) | 0], w: Math.random() * 6.28 });
+    }
+    if (!running) { running = true; requestAnimationFrame(tick); }
   };
-  loop();
+  const tick = () => {
+    fx += (x - fx) * 0.35; fy += (y - fy) * 0.35;
+    fly.style.transform = label.style.transform = `translate3d(${fx}px, ${fy}px, 0)`;
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const s = sparks[i];
+      s.w += 0.08; s.x += s.vx + Math.sin(s.w) * 0.25; s.y += s.vy; s.vx *= 0.96; s.vy = s.vy * 0.96 - 0.012; s.life -= s.decay;
+      if (s.life <= 0) { sparks.splice(i, 1); continue; }
+      const g = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 4);
+      g.addColorStop(0, `rgba(${s.c},${s.life})`); g.addColorStop(1, `rgba(${s.c},0)`);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(s.x, s.y, s.r * 4, 0, 6.283); ctx.fill();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    const settling = Math.abs(x - fx) + Math.abs(y - fy) > 0.3;
+    if (sparks.length || settling) requestAnimationFrame(tick); else running = false;
+  };
+
+  addEventListener('pointermove', e => {
+    x = e.clientX; y = e.clientY;
+    cursor.classList.remove('is-hidden');
+    const d = Math.hypot(x - lx, y - ly);
+    if (d > 6) { spawn(x, y, Math.min(3, 1 + (d / 30) | 0), 0.5, 0.25); lx = x; ly = y; }
+    if (!running) { running = true; requestAnimationFrame(tick); }
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => cursor.classList.add('is-hidden'));
+  addEventListener('pointerdown', () => { cursor.classList.add('is-down'); spawn(x, y, 16, 2.6, 0.4); });
+  addEventListener('pointerup', () => cursor.classList.remove('is-down'));
   document.addEventListener('pointerover', e => {
     const view = e.target.closest('[data-cursor]');
-    const text = e.target.closest('input, textarea');
+    const text = e.target.closest('input, textarea, select');
     const link = e.target.closest('a, button, summary, label, [role="button"]');
+    const wasLink = cursor.classList.contains('is-link');
     cursor.classList.toggle('is-view', !!view);
-    cursor.classList.toggle('is-text', !view && !!text);
-    cursor.classList.toggle('is-link', !view && !text && !!link);
-    label.textContent = view ? view.dataset.cursor : '';
+    cursor.classList.toggle('is-text', !!text);
+    cursor.classList.toggle('is-link', !text && !!(link || view));
+    if (view) label.textContent = `${view.dataset.cursor} →`;
+    if (!wasLink && cursor.classList.contains('is-link')) spawn(x, y, 6, 1.2, 0.3);
   });
 }
 
