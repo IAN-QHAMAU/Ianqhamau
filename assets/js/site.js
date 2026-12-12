@@ -91,12 +91,7 @@ if ('IntersectionObserver' in window) {
 
 /* Logo intro, then the hero settles in once its assets are ready */
 const root = document.documentElement;
-// The brush strokes sweep in first, then the hero content rises once the paint has landed
-const heroIn = () => {
-  const hero = document.querySelector('.hero');
-  if (hero) hero.classList.add('is-painted');
-  setTimeout(() => document.querySelectorAll('.hero .reveal').forEach(el => el.classList.add('in')), 650);
-};
+const heroIn = () => document.querySelectorAll('.hero .reveal').forEach(el => el.classList.add('in'));
 if (root.classList.contains('is-intro')) {
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const loaded = new Promise(r => document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true }));
