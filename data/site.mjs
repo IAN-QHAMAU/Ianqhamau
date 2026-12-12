@@ -5,7 +5,7 @@
 
 export const profile = {
   name: 'Ian Kamau',
-  role: 'Developer & Data Scientist',
+  role: 'Designer, Developer & Data Scientist',
   location: 'Nairobi, Kenya',
   timezone: 'Africa/Nairobi',
   email: 'kamauian118@gmail.com',
@@ -394,6 +394,12 @@ export const analyses = [
 
 export const services = [
   {
+    title: 'UI/UX design',
+    text: 'Screens people understand on the first try. I map how your users actually move, then design the flows and interfaces in Figma before anything is built.',
+    items: ['User flows and wireframes', 'Interface design in Figma', 'Clickable prototypes to test early', 'Design handed over ready to build'],
+    proof: [['UnitVault', 'work/unitvault.html'], ['FLIQ', 'work/fliq.html']],
+  },
+  {
     title: 'Websites',
     text: 'Sites for schools, organisations and small businesses. Clear structure, quick on phones, with forms and payments where you need them.',
     items: ['Structure and copy that make sense to visitors', 'Online forms and admissions', 'Paystack and M-Pesa payments', 'Domain, hosting and launch'],
@@ -437,6 +443,7 @@ export const credentials = [
 export const faq = [
   ['Do you work with small organisations, schools and new businesses?', 'Yes. Small teams often gain the most from a simple, well-built system. We can start with the one thing that matters most and add to it later.'],
   ['Can you take payments by M-Pesa?', 'Yes. I integrate Paystack, which supports M-Pesa and cards, and every payment is verified on the server before it counts.'],
+  ['Can you design something another developer will build?', 'Yes. I can do the UI/UX design only: user flows, wireframes and finished screens in Figma, with a clickable prototype and notes your developer can build from. Or I can design and build it myself.'],
   ['How do we start?', 'A short call or a message. I ask how you work today and what is slowing you down, then send a simple written plan of what I would build. No commitment until you are happy with the plan.'],
   ['Who owns the website or system?', 'You do. You get the code, the accounts and a short guide your team can follow.'],
   ['What happens if something breaks after launch?', 'I stay reachable for fixes. Before handover I write down how each part works and what to do if something fails, so you are never stuck.'],

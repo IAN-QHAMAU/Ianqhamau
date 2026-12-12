@@ -17,6 +17,7 @@ const ext = 'target="_blank" rel="noopener noreferrer"';
 const CATS = { web: 'Websites', systems: 'Systems & tools', ai: 'AI & data' };
 
 const ICONS = {
+  design: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><circle cx="12" cy="12" r="2.6"/><path d="M12 3v6.4M12 14.6V21M4 7.5l5.7 3.2M14.3 13.3L20 16.5"/></svg>',
   web: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>',
   systems: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6M5 12v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-6"/></svg>',
   ai: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 4-6"/></svg>',
@@ -26,7 +27,7 @@ const ICONS = {
 
 function layout({ title, description, depth = 0, body, path = '', intro = false }) {
   const r = depth ? '../'.repeat(depth) : '';
-  const fullTitle = title ? `${title} — ${profile.name}` : `${profile.name} — Developer and data scientist, Nairobi`;
+  const fullTitle = title ? `${title} — ${profile.name}` : `${profile.name} — Designer, developer and data scientist, Nairobi`;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -59,7 +60,7 @@ ${intro ? `<div class="intro" aria-hidden="true">
       <text class="im-ik" x="57.5" y="79" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-weight="600" font-size="56" letter-spacing="-1.5" fill="#1A1308">ik</text>
       <circle class="im-dot" cx="87" cy="33" r="6.5" fill="#0F1322"/>
     </svg>
-    <p class="intro-name"><span>Ian Kamau</span><span class="intro-role">Developer &amp; Data Scientist</span></p>
+    <p class="intro-name"><span>Ian Kamau</span><span class="intro-role">Designer &amp; Developer</span></p>
   </div>
 </div>
 ` : ''}<a class="skip" href="#main">Skip to content</a>
@@ -154,7 +155,7 @@ function home() {
   <div class="wrap hero-grid">
     <div>
       <h1 class="display reveal" style="--d:0ms">I build websites and systems <span class="hl">that do real work.</span></h1>
-      <p class="lead reveal" style="--d:140ms">A foundation that now takes M-Pesa donations. A business where bookings pay and confirm themselves. A livestock helper that answers in Sheng with no signal. I’m Ian, a developer and data scientist in Nairobi.</p>
+      <p class="lead reveal" style="--d:140ms">A foundation that now takes M-Pesa donations. A business where bookings pay and confirm themselves. A livestock helper that answers in Sheng with no signal. I’m Ian, a designer, developer and data scientist in Nairobi.</p>
       <div class="btn-row reveal" style="--d:260ms">
         <a class="btn btn-accent" href="#contact">Start a project <span class="arrow" aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="#work">See the work</a>
@@ -207,13 +208,13 @@ function home() {
     <div class="section-head">
       <div>
         <p class="eyebrow">What I do</p>
-        <h2 class="h2 reveal">Three kinds of work</h2>
+        <h2 class="h2 reveal">Four kinds of work</h2>
       </div>
-      <p class="body reveal">Most projects are one of these, or a mix. You don’t need a technical brief. Describe the problem and we work out the right tool together.</p>
+      <p class="body reveal">Most projects are one of these, or a mix: design first, then build. You don’t need a technical brief. Describe the problem and we work out the right tool together.</p>
     </div>
     <div class="services">
       ${services.map((s, i) => `<article class="service reveal">
-        <span class="service-icon" aria-hidden="true">${ICONS[['web', 'systems', 'ai'][i]]}</span>
+        <span class="service-icon" aria-hidden="true">${ICONS[['design', 'web', 'systems', 'ai'][i]]}</span>
         <h3 class="h3">${esc(s.title)}</h3>
         <p class="body">${esc(s.text)}</p>
         <ul class="service-list">${s.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
@@ -377,7 +378,7 @@ function home() {
         <fieldset class="field">
           <legend>What do you need?</legend>
           <div class="needs">
-            ${['A website', 'Online forms or admissions', 'Payments (M-Pesa)', 'A booking or records system', 'A dashboard', 'An AI feature', 'Not sure yet'].map((n, i) => `<input type="checkbox" id="n${i}" name="need" value="${esc(n)}"><label for="n${i}">${esc(n)}</label>`).join('')}
+            ${['UI/UX design', 'A website', 'Online forms or admissions', 'Payments (M-Pesa)', 'A booking or records system', 'A dashboard', 'An AI feature', 'Not sure yet'].map((n, i) => `<input type="checkbox" id="n${i}" name="need" value="${esc(n)}"><label for="n${i}">${esc(n)}</label>`).join('')}
           </div>
         </fieldset>
         <div class="field"><label for="f-msg">Tell me about it</label><textarea id="f-msg" name="message" rows="5" required placeholder="For example: we take admissions on paper and track fees in a notebook. We’d like parents to apply and pay online."></textarea></div>
@@ -392,7 +393,7 @@ function home() {
 
   return layout({
     title: '',
-    description: 'Ian Kamau is a developer and data scientist in Nairobi who builds websites, systems and AI tools for schools, organisations and small businesses.',
+    description: 'Ian Kamau is a designer, developer and data scientist in Nairobi who designs and builds websites, systems and AI tools for schools, organisations and small businesses.',
     body,
     intro: true,
   });
