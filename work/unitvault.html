@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UnitVault — Ian Kamau</title>
+<meta name="description" content="Notes and past papers indexed by programme, year and unit code. Find your unit, preview the PDF in the browser and download it. Save what you need to your own vault.">
+<meta name="author" content="Ian Kamau">
+<meta name="theme-color" content="#0B0C0B">
+<link rel="canonical" href="https://ian-kamau-portfolio.vercel.app/work/unitvault.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="UnitVault — Ian Kamau">
+<meta property="og:description" content="Notes and past papers indexed by programme, year and unit code. Find your unit, preview the PDF in the browser and download it. Save what you need to your own vault.">
+<meta property="og:image" content="https://ian-kamau-portfolio.vercel.app/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="Ian Kamau, home">
+      <span class="brand-mark" aria-hidden="true">IK</span>
+      <span class="brand-name">Ian Kamau</span>
+      <span class="brand-role">Developer &amp; Data Scientist</span>
+    </a>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="../#work">Work</a></li>
+        <li><a class="nav-link" href="../#services">Services</a></li>
+        <li><a class="nav-link" href="../#about">About</a></li>
+        <li><a class="nav-link" href="../#faq">FAQ</a></li>
+      </ul>
+      <a class="btn btn-accent btn-sm" href="../#contact">Start a project <span class="arrow" aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="case-head">
+  <div class="wrap">
+    <nav class="crumbs eyebrow" aria-label="Breadcrumb"><a href="../#work">Work</a><span aria-hidden="true">/</span><span>UnitVault</span></nav>
+    <h1 class="h1 reveal">UnitVault</h1>
+    <p class="lead reveal">Notes and past papers indexed by programme, year and unit code. Find your unit, preview the PDF in the browser and download it. Save what you need to your own vault.</p>
+    <div class="btn-row reveal" style="margin-bottom:2.5rem">
+      <a class="btn btn-accent" href="https://unit-vault.vercel.app/" target="_blank" rel="noopener noreferrer">Visit live site <span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="btn btn-ghost" href="https://github.com/IAN-QHAMAU/Unitvault" target="_blank" rel="noopener noreferrer">View the code</a>
+    </div>
+    <dl class="case-meta">
+      <div><dt class="eyebrow">Type</dt><dd>Product</dd></div>
+      <div><dt class="eyebrow">Role</dt><dd>Design, build</dd></div>
+      <div><dt class="eyebrow">Year</dt><dd>2026</dd></div>
+      <div><dt class="eyebrow">Stack</dt><dd>Next.js, TypeScript, Supabase, PostgreSQL, Row-level security</dd></div>
+    </dl>
+    <div class="case-cover reveal"><div class="work-media" style="--tint:#E3E8EF"><div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>unit-vault.vercel.app</span></div><img src="../assets/img/work/unitvault.webp" alt="UnitVault interface" loading="lazy" decoding="async" width="1400" height="800"></div></div></div>
+    <div class="outcomes">
+      <div class="outcome reveal"><div class="outcome-value">3 levels</div><div class="outcome-label">programme → year → unit code</div></div>
+      <div class="outcome reveal"><div class="outcome-value">In-browser</div><div class="outcome-label">PDF preview, no downloads needed to check</div></div>
+      <div class="outcome reveal"><div class="outcome-value">RLS</div><div class="outcome-label">access rules enforced in the database</div></div>
+    </div>
+    <div class="case-body">
+      <nav class="case-toc" aria-label="On this page">
+        <a href="#problem"><span>01</span>The problem</a>
+        <a href="#approach"><span>02</span>The approach</a>
+        <a href="#build"><span>03</span>What I built</a>
+        <a href="#decisions"><span>04</span>Key decisions</a>
+      </nav>
+      <div>
+        <section class="case-section" id="problem">
+          <p class="eyebrow">01 — The problem</p>
+          <p>Course materials live in group chats. By exam week the PDF from Week 3 is gone (&quot;File no longer exists&quot;), and students end up asking five people for the same notes.</p>
+          
+        </section>
+        <section class="case-section" id="approach">
+          <p class="eyebrow">02 — The approach</p>
+          <p>I modelled it on how students actually look for things: by programme, then year, then unit code. Anyone can browse. A free account lets you save resources to a personal vault.</p>
+          
+        </section>
+        <section class="case-section" id="build">
+          <p class="eyebrow">03 — What I built</p>
+          <p>Next.js App Router and TypeScript on the front. Supabase provides login, the PostgreSQL database and file storage. An admin area lets materials be added without touching code.</p>
+          
+        </section>
+        <section class="case-section" id="decisions">
+          <p class="eyebrow">04 — Key decisions</p>
+          <ol class="decisions"><li>Chose Supabase over Firebase because programmes, units and resources are relational data.</li><li>Put access rules in the database with row-level security, not only in the app, so a bug in the UI cannot leak someone’s vault.</li></ol>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="wrap" style="display:grid;gap:1.25rem">
+  <div class="case-cta">
+    <div><p class="eyebrow">Need something like this?</p><h2 class="h3">Let’s talk about what you’re building.</h2></div>
+    <a class="btn" href="../#contact">Start a project <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+  <a class="next-project" href="shee-digital.html">
+    <div><p class="eyebrow" style="margin-bottom:.6rem">Next case study</p><h2 class="h2">Shee Digital</h2><p class="body" style="margin-top:.5rem">Bookings, payment and confirmation emails without anyone in the loop.</p></div>
+    <span class="btn btn-ghost">Read <span class="arrow" aria-hidden="true">→</span></span>
+  </a>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">IK</span><span class="brand-name">Ian Kamau</span></a>
+      <p class="small" style="margin-top:.75rem">© 2026 · Nairobi, Kenya</p>
+    </div>
+    <nav class="footer-links" aria-label="Elsewhere">
+      <a href="mailto:kamauian118@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/ian-kamau-ai" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/IAN-QHAMAU" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="../#work">Work</a>
+      <a href="../#contact">Start a project</a>
+    </nav>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+/* Ian Kamau: site behaviour. No dependencies. */
+document.documentElement.classList.add('js');
+
+/* Header border on scroll */
+const header = document.querySelector('.site-header');
+const onScroll = () => header && header.classList.toggle('is-scrolled', window.scrollY > 8);
+onScroll();
+window.addEventListener('scroll', onScroll, { passive: true });
+
+/* Mobile menu */
+const menuBtn = document.querySelector('.menu-btn');
+if (menuBtn) {
+  const close = () => { document.body.classList.remove('menu-open'); menuBtn.setAttribute('aria-expanded', 'false'); };
+  menuBtn.addEventListener('click', () => {
+    const open = document.body.classList.toggle('menu-open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  document.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', close));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+}
+
+/* Reveal on scroll */
+const reveals = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+  reveals.forEach(el => io.observe(el));
+} else {
+  reveals.forEach(el => el.classList.add('in'));
+}
+
+/* Work filter */
+const chips = document.querySelectorAll('[data-filter]');
+const cards = document.querySelectorAll('[data-category]');
+chips.forEach(chip => chip.addEventListener('click', () => {
+  const f = chip.dataset.filter;
+  chips.forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
+  cards.forEach(card => { card.hidden = f !== 'all' && card.dataset.category !== f; });
+}));
+
+/* Local time in Nairobi */
+const clocks = document.querySelectorAll('[data-clock]');
+if (clocks.length) {
+  const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Nairobi' });
+  const tick = () => { const t = `${fmt.format(new Date())} EAT`; clocks.forEach(c => { c.textContent = t; }); };
+  tick();
+  setInterval(tick, 30_000);
+}
+
+/* Enquiry form: composes an email in the visitor's own mail app (no backend, nothing stored) */
+const form = document.getElementById('enquiry');
+if (form) {
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const needs = d.getAll('need');
+    const name = (d.get('name') || '').toString().trim();
+    const org = (d.get('org') || '').toString().trim();
+    const subject = `Project enquiry${org ? ` from ${org}` : name ? ` from ${name}` : ''}`;
+    const body = [
+      `Hi Ian,`,
+      ``,
+      (d.get('message') || '').toString().trim(),
+      ``,
+      needs.length ? `What we need: ${needs.join(', ')}` : '',
+      `Name: ${name}`,
+      org ? `Organisation: ${org}` : '',
+    ].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n');
+    window.location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+}
+
+/* Case study table of contents */
+const tocLinks = document.querySelectorAll('.case-toc a');
+if (tocLinks.length && 'IntersectionObserver' in window) {
+  const map = new Map([...tocLinks].map(a => [a.getAttribute('href').slice(1), a]));
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      tocLinks.forEach(a => a.classList.remove('is-active'));
+      map.get(e.target.id)?.classList.add('is-active');
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  map.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+}
