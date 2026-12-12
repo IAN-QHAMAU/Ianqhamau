@@ -27,7 +27,7 @@ const ICONS = {
 
 function layout({ title, description, depth = 0, body, path = '', intro = false, noindex = false }) {
   const r = depth ? '../'.repeat(depth) : '';
-  const fullTitle = title ? `${title} — ${profile.name}` : `${profile.name} — Designer, developer and data scientist, Nairobi`;
+  const fullTitle = title ? `${title} - ${profile.name}` : `${profile.name} - Designer, developer and data scientist, Nairobi`;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
