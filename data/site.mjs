@@ -94,6 +94,43 @@ export const projects = [
     figures: [],
   },
   {
+    id: 'bibos-crafts',
+    category: 'web',
+    title: 'Bibo’s Crafts',
+    year: '2026',
+    type: 'Client store',
+    role: 'Developer',
+    tagline: 'An online shop for handmade crochet, with a builder that lets you pick the yarn for every part.',
+    summary:
+      'A crochet maker was selling over DMs. Now customers browse ready pieces, design their own in the Yarn Bar, check out without an account and pay with M-Pesa.',
+    stack: ['JavaScript', 'Supabase', 'M-Pesa', 'Vercel'],
+    cover: 'work/bibo.webp',
+    tint: '#F3EAF4',
+    live: 'https://www.biboscrafts.shop/',
+    code: null,
+    outcomes: [
+      ['21', 'yarn colours in the Yarn Bar builder'],
+      ['No account', 'needed to check out'],
+      ['4', 'ways to receive an order, from pickup to courier'],
+    ],
+    problem:
+      'Every order started with a DM: which colours, which size, how much, how to pay. Custom pieces took the most back-and-forth, because a customer could not see the colours together until the piece was made.',
+    approach:
+      'Split the shop into two paths. Ready pieces go straight to the bag. Custom pieces go through the Yarn Bar, which asks the same questions Bibo used to ask in DMs, in order: the piece, the yarn for each part, then the finishing touches.',
+    build:
+      'Products and their photos come from Supabase, so new stock goes up without touching code. The Yarn Bar redraws the preview as each colour is chosen. Checkout takes pickup or delivery details, and the customer pays through Pochi la Biashara and submits the M-Pesa code on the site.',
+    decisions: [
+      'No accounts. A first-time buyer gets from bag to payment in about a minute.',
+      'Custom work is quoted on WhatsApp rather than priced on the site, because the cost depends on the size and the yarn.',
+      'Each M-Pesa code is checked before an order is confirmed.',
+      'A Fit Check page carries the size chart and how to measure, which answers the most common question before it is asked.',
+    ],
+    figures: [
+      ['work/bibo-home.webp', 'The homepage: ready pieces, the bouquet builder and delivery in one screen.'],
+      ['work/bibo-shop.webp', 'Fresh off the hook: each product shows its designs and adds to the bag in one tap.'],
+    ],
+  },
+  {
     id: 'unitvault',
     category: 'systems',
     title: 'UnitVault',
@@ -394,7 +431,7 @@ export const credentials = [
   ['University of Nairobi', 'BSc Data Science'],
   ['IBM Quantum hardware', 'Qiskit Fall Fest Nairobi 2026, Challenge 07, run on the 156-qubit ibm_fez'],
   ['FlyRank', 'Frontend AI Engineering Internship, 2026'],
-  ['In production', "Roy Ndung’u Foundation and Shee Digital, live since 2025"],
+  ['In production', "Roy Ndung’u Foundation, Shee Digital and Bibo’s Crafts"],
 ];
 
 export const faq = [

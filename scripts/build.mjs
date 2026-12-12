@@ -146,7 +146,7 @@ function home() {
         <a class="btn btn-ghost" href="#work">See the work</a>
       </div>
       <div class="hero-proof reveal">
-        <span><strong>2 client sites</strong> live since 2025</span><span class="sep" aria-hidden="true"></span>
+        <span><strong>3 client sites</strong> live</span><span class="sep" aria-hidden="true"></span>
         <span><strong>M-Pesa and card</strong> payments</span><span class="sep" aria-hidden="true"></span>
         <span><strong>Data Science</strong> at UoN</span>
       </div>
