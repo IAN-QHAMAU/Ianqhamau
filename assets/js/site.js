@@ -124,7 +124,7 @@ if (clocks.length) {
   setInterval(tick, 30_000);
 }
 
-/* Enquiry form: composes an email in the visitor's own mail app (no backend, nothing stored) */
+/* Enquiry form: sends through /api/enquiry, then shows the thank-you page; falls back to the visitor's mail app */
 const form = document.getElementById('enquiry');
 if (form) {
   const started = Date.now();
@@ -162,8 +162,11 @@ if (form) {
       const r = await fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
       const out = await r.json().catch(() => ({}));
       if (r.ok && out.ok) {
+        // Hand the details to the thank-you page in this tab's session storage (never in the URL)
+        try { sessionStorage.setItem('ik-enquiry', JSON.stringify({ name: data.name, email: data.email, needs: data.needs, message: data.message })); } catch (err) {}
         form.reset();
-        say(`Thanks ${data.name.split(' ')[0] || ''}, it’s in my inbox. I’ll reply to ${data.email}.`.replace(' ,', ','), 'ok');
+        say('Sent. Taking you to the confirmation…', 'ok');
+        setTimeout(() => { window.location.href = 'thanks.html'; }, 500);
       } else if (r.status === 400) {
         say(out.error || 'Please check the form and try again.', 'error');
       } else {
@@ -371,4 +374,23 @@ if (toybox) {
 
   new IntersectionObserver(([en]) => { visible = en.isIntersecting; run(); }).observe(toybox);
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (engine) buildWalls(); }, 150); });
+}
+
+/* Thank-you page: show the visitor what they just sent */
+const thanksCard = document.querySelector('.thanks-card');
+if (thanksCard) {
+  let d = null;
+  try { d = JSON.parse(sessionStorage.getItem('ik-enquiry') || 'null'); } catch (e) {}
+  if (d) {
+    const first = (d.name || '').split(' ')[0];
+    if (first) thanksCard.querySelector('[data-t-name]').textContent = `, ${first}`;
+    if (d.email) thanksCard.querySelector('[data-t-email]').textContent = d.email;
+    const box = thanksCard.querySelector('[data-t-summary]');
+    const needs = thanksCard.querySelector('[data-t-needs]');
+    (d.needs || []).forEach(n => { const s = document.createElement('span'); s.className = 'thanks-chip'; s.textContent = n; needs.appendChild(s); });
+    if (!(d.needs || []).length) needs.remove();
+    const msg = (d.message || '').trim();
+    thanksCard.querySelector('[data-t-message]').textContent = msg.length > 320 ? msg.slice(0, 320).trimEnd() + '…' : msg;
+    box.hidden = !msg && !(d.needs || []).length;
+  }
 }

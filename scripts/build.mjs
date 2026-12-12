@@ -25,7 +25,7 @@ const ICONS = {
 
 /* ------------------------------------------------------------ layout */
 
-function layout({ title, description, depth = 0, body, path = '', intro = false }) {
+function layout({ title, description, depth = 0, body, path = '', intro = false, noindex = false }) {
   const r = depth ? '../'.repeat(depth) : '';
   const fullTitle = title ? `${title} — ${profile.name}` : `${profile.name} — Designer, developer and data scientist, Nairobi`;
   return `<!DOCTYPE html>
@@ -35,7 +35,7 @@ function layout({ title, description, depth = 0, body, path = '', intro = false 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description)}">
-<meta name="author" content="${esc(profile.name)}">
+<meta name="author" content="${esc(profile.name)}">${noindex ? '\n<meta name="robots" content="noindex">' : ''}
 <meta name="theme-color" content="#0F1322">
 <link rel="canonical" href="${profile.siteUrl}/${path}">
 <meta property="og:type" content="website">
@@ -468,9 +468,45 @@ function notFound() {
   });
 }
 
+function thanks() {
+  return layout({
+    title: 'Enquiry sent',
+    description: 'Your enquiry has been sent to Ian Kamau.',
+    path: 'thanks.html',
+    noindex: true,
+    body: `<section class="wrap thanks">
+  <div class="thanks-card">
+    <svg class="thanks-mark" viewBox="0 0 80 80" aria-hidden="true"><circle class="tm-ring" cx="40" cy="40" r="36" pathLength="1"/><path class="tm-check" d="M25 41.5l10 10 20-22" pathLength="1"/></svg>
+    <p class="eyebrow accent">Enquiry sent</p>
+    <h1 class="h1">Got it<span data-t-name></span>.</h1>
+    <p class="lead">Your enquiry is in my inbox. I’ll reply to <strong data-t-email>the email you gave me</strong> soon.</p>
+    <div class="thanks-summary" data-t-summary hidden>
+      <p class="eyebrow">What you sent</p>
+      <div class="thanks-needs" data-t-needs></div>
+      <p class="thanks-msg" data-t-message></p>
+    </div>
+    <div class="thanks-next">
+      <p class="eyebrow">What happens next</p>
+      <ol>
+        <li><span>01</span>I read your message properly.</li>
+        <li><span>02</span>I reply with any questions, or a time for a short call.</li>
+        <li><span>03</span>You get a simple written plan. No commitment until you’re happy with it.</li>
+      </ol>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-accent" href="./"><span class="arrow" aria-hidden="true">←</span> Back to the site</a>
+      <a class="btn btn-ghost" href="./#work">See the work</a>
+      <a class="btn btn-ghost" href="${profile.whatsapp}" ${ext}>WhatsApp me</a>
+    </div>
+  </div>
+</section>`,
+  });
+}
+
 /* ------------------------------------------------------------ write */
 
 const out = (rel, html) => { const f = join(ROOT, rel); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, html); console.log('wrote', rel); };
 out('index.html', home());
 projects.forEach((p, i) => out(`work/${p.id}.html`, caseStudy(p, i)));
 out('404.html', notFound());
+out('thanks.html', thanks());
