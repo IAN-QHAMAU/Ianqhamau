@@ -40,3 +40,8 @@ The contact form posts to `api/enquiry.js`, a Vercel serverless function that em
 Until a domain is verified in Resend, mail is sent from `onboarding@resend.dev`, which Resend only delivers to the address the account was created with. That is why the account must use the same email the enquiries go to. With a verified domain, also set `ENQUIRY_FROM` (for example `Ian Kamau <hello@yourdomain.com>`). `ENQUIRY_TO` changes the inbox.
 
 If the function is unavailable, the form falls back to opening the visitor's email app with the message filled in.
+
+## Sounds and physics
+
+- UI sounds in `assets/sfx/` come from [UI SFX](https://github.com/romainsimon/uisfx) and are public domain (CC0, see `assets/sfx/LICENSE.txt`). Visitors can mute them with the speaker button in the header.
+- The Toolbox gravity section uses [Matter.js](https://brm.io/matter-js/) (MIT), saved in `assets/js/vendor/` and loaded only when someone presses "Drop them".

@@ -24,7 +24,7 @@ const ICONS = {
 
 /* ------------------------------------------------------------ layout */
 
-function layout({ title, description, depth = 0, body, path = '' }) {
+function layout({ title, description, depth = 0, body, path = '', intro = false }) {
   const r = depth ? '../'.repeat(depth) : '';
   const fullTitle = title ? `${title} — ${profile.name}` : `${profile.name} — Developer and data scientist, Nairobi`;
   return `<!DOCTYPE html>
@@ -47,10 +47,23 @@ function layout({ title, description, depth = 0, body, path = '' }) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${r}assets/css/site.css">
+${intro ? `<script>(function(d){d.classList.add('js');try{if(!sessionStorage.getItem('ik-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('is-intro')}catch(e){}})(document.documentElement)</script>` : ''}
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="cursor" aria-hidden="true"><canvas class="cursor-trail"></canvas><span class="cursor-fly"><span class="cursor-mark">${MARK.replace(/"mk"/, '"mkc"').replace("url(#mk)", "url(#mkc)")}</span></span><span class="cursor-label"></span></div>
+${intro ? `<div class="intro" aria-hidden="true">
+  <div class="intro-inner">
+    <svg class="intro-mark" viewBox="0 0 120 120"><defs><linearGradient id="mki" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6C98A"/><stop offset="1" stop-color="#E48C4E"/></linearGradient></defs>
+      <circle class="im-fill" cx="60" cy="60" r="56" fill="url(#mki)"/>
+      <circle class="im-ring" cx="60" cy="60" r="56" fill="none" stroke="#F0B164" stroke-width="2.5" pathLength="1"/>
+      <circle class="im-ring2" cx="60" cy="60" r="46" fill="none" stroke="#1A1308" stroke-opacity=".2" stroke-width="1.5" pathLength="1"/>
+      <text class="im-ik" x="57.5" y="79" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-weight="600" font-size="56" letter-spacing="-1.5" fill="#1A1308">ik</text>
+      <circle class="im-dot" cx="87" cy="33" r="6.5" fill="#0F1322"/>
+    </svg>
+    <p class="intro-name"><span>Ian Kamau</span><span class="intro-role">Developer &amp; Data Scientist</span></p>
+  </div>
+</div>
+` : ''}<a class="skip" href="#main">Skip to content</a>
+<div class="cursor is-hidden" aria-hidden="true"><span class="cur-ring"><i></i></span><span class="cur-dot"></span><span class="cur-tag"></span></div>
 ${header(r)}
 <main id="main">
 ${body}
@@ -71,6 +84,7 @@ function header(r) {
       <span class="brand-name">${esc(profile.name)}</span>
       <span class="brand-role">${esc(profile.role)}</span>
     </a>
+    <button class="sound-btn" type="button" aria-pressed="true" aria-label="Sound effects on" title="Sound effects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="sw sw1" d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path class="sw sw2" d="M18.2 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="sx" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
     <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
     <nav class="nav" id="nav" aria-label="Main">
       <ul class="nav-list">
@@ -137,22 +151,22 @@ function home() {
 
   const body = `
 <section class="hero">
-  <canvas class="hero-ripples" aria-hidden="true"></canvas>
+  <canvas class="hero-water" aria-hidden="true"></canvas>
   <div class="wrap hero-grid">
     <div>
-      <h1 class="display reveal">I build websites and systems <span class="hl">that do real work.</span></h1>
-      <p class="lead reveal">A foundation that now takes M-Pesa donations. A business where bookings pay and confirm themselves. A livestock helper that answers in Sheng with no signal. I’m Ian, a developer and data scientist in Nairobi.</p>
-      <div class="btn-row reveal">
+      <h1 class="display reveal" style="--d:0ms">I build websites and systems <span class="hl">that do real work.</span></h1>
+      <p class="lead reveal" style="--d:140ms">A foundation that now takes M-Pesa donations. A business where bookings pay and confirm themselves. A livestock helper that answers in Sheng with no signal. I’m Ian, a developer and data scientist in Nairobi.</p>
+      <div class="btn-row reveal" style="--d:260ms">
         <a class="btn btn-accent" href="#contact">Start a project <span class="arrow" aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="#work">See the work</a>
       </div>
-      <div class="hero-proof reveal">
+      <div class="hero-proof reveal" style="--d:360ms">
         <span><strong>3 client sites</strong> live</span><span class="sep" aria-hidden="true"></span>
         <span><strong>M-Pesa and card</strong> payments</span><span class="sep" aria-hidden="true"></span>
         <span><strong>Data Science</strong> at UoN</span>
       </div>
     </div>
-    <div class="portrait reveal">
+    <div class="portrait reveal" style="--d:180ms">
       <figure class="print plain"><div class="print-img"><img src="assets/img/ian-portrait.webp" alt="Portrait of Ian Kamau" width="1300" height="1529" fetchpriority="high" style="object-position:50% 18%"></div><figcaption class="print-cap"><span>Ian Kamau, Nairobi</span><span class="n" data-clock></span></figcaption></figure>
       <a class="hello" href="#contact"><span class="hello-face">${AVATAR}</span><span class="hello-text"><strong>Habari, I\u2019m Ian.</strong><span>Tell me what you\u2019re building.</span></span></a>
     </div>
@@ -183,7 +197,7 @@ function home() {
         </div>
       </div>
     </div>
-    <div class="work-grid">
+    <div class="work-grid" data-jelly>
       ${projects.map(workCard).join('\n      ')}
     </div>
   </div>
@@ -198,7 +212,7 @@ function home() {
       </div>
       <p class="body reveal">Most projects are one of these, or a mix. You don’t need a technical brief. Describe the problem and we work out the right tool together.</p>
     </div>
-    <div class="services">
+    <div class="services" data-jelly>
       ${services.map((s, i) => `<article class="service reveal">
         <span class="service-icon" aria-hidden="true">${ICONS[['web', 'systems', 'ai'][i]]}</span>
         <h3 class="h3">${esc(s.title)}</h3>
@@ -206,6 +220,45 @@ function home() {
         <ul class="service-list">${s.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
         <div class="service-proof"><span class="eyebrow">See</span>${s.proof.map(([t, h]) => `<a class="link" href="${h.replace('index.html', '')}">${esc(t)}</a>`).join('')}</div>
       </article>`).join('\n      ')}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="toolbox" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Toolbox</p>
+        <h2 class="h2 reveal">What I build with</h2>
+      </div>
+      <p class="body reveal">The languages, services and platforms behind the work. They stay neat until you drop them. Then you can throw them around.</p>
+    </div>
+    <div class="toybox reveal" data-toybox>
+      <div class="toys">
+        <span class="toy " data-shape="pill">Python</span>
+        <span class="toy dark" data-shape="pill">Next.js</span>
+        <span class="toy " data-shape="pill">TypeScript</span>
+        <span class="toy outline" data-shape="pill">Supabase</span>
+        <span class="toy amber" data-shape="pill">M-Pesa</span>
+        <span class="toy " data-shape="pill">PostgreSQL</span>
+        <span class="toy outline" data-shape="pill">Paystack</span>
+        <span class="toy dark" data-shape="pill">React</span>
+        <span class="toy " data-shape="pill">Pandas</span>
+        <span class="toy outline" data-shape="pill">scikit-learn</span>
+        <span class="toy " data-shape="pill">Figma</span>
+        <span class="toy dark" data-shape="pill">Vercel</span>
+        <span class="toy amber" data-shape="pill">SQL</span>
+        <span class="toy outline" data-shape="pill">Qiskit</span>
+        <span class="toy toy-round" data-shape="circle">R</span>
+        <span class="toy " data-shape="pill">Ollama</span>
+        <span class="toy dark" data-shape="pill">Gemma</span>
+        <span class="toy toy-mark" data-shape="circle">${MARK.replace(/"mk"/, '"mkt"').replace("url(#mk)", "url(#mkt)")}</span>
+      </div>
+      <div class="toybox-bar">
+        <button class="btn btn-accent btn-sm toy-drop" type="button">Drop them <span aria-hidden="true">↓</span></button>
+        <button class="btn btn-ghost btn-sm toy-reset" type="button" hidden>Put them back</button>
+        <span class="toy-hint">Then grab one and throw it.</span>
+      </div>
     </div>
   </div>
 </section>
@@ -223,10 +276,6 @@ function home() {
         <dl class="creds reveal">
           ${credentials.map(([k, v]) => `<div class="cred"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('\n          ')}
         </dl>
-        <div class="stack-line reveal">
-          <p class="eyebrow" style="margin-bottom:.8rem">Tools I use</p>
-          <div class="tags">${['Next.js', 'React', 'TypeScript', 'Python', 'Supabase', 'PostgreSQL', 'Paystack', 'Pandas', 'scikit-learn', 'Qiskit', 'R', 'SQL'].map(t => `<span class="tag">${t}</span>`).join('')}</div>
-        </div>
         <div class="about-prints reveal">
           ${print('ian-campus.webp', 'Ian on campus at the University of Nairobi', 'On campus, UoN', '01', '', '45% 30%')}
           ${print('quantumke.webp', 'Ian at a QuantumKE event in Nairobi', 'QuantumKE', '03', '', '62% 40%')}
@@ -245,7 +294,7 @@ function home() {
       </div>
       <p class="body reveal">Four steps, and you see the work at each one.</p>
     </div>
-    <ol class="process">
+    <ol class="process" data-jelly>
       ${process.map(([t, d], i) => `<li class="step reveal"><span class="step-n">0${i + 1}</span><h3 class="h3">${esc(t)}</h3><p class="body">${esc(d)}</p></li>`).join('\n      ')}
     </ol>
   </div>
@@ -260,7 +309,7 @@ function home() {
       </div>
       <p class="body reveal">Smaller builds where I try out ideas, and data analyses that start with a question.</p>
     </div>
-    <div class="mini-grid">
+    <div class="mini-grid" data-jelly>
       ${lab.filter(l => l.id !== 'countdown').map(l => `<article class="mini reveal">
         <div class="mini-thumb"><img src="assets/img/${l.image}" alt="${esc(l.title)}" loading="lazy" decoding="async"></div>
         <span class="eyebrow">${esc(l.kind)}</span>
@@ -346,6 +395,7 @@ function home() {
     title: '',
     description: 'Ian Kamau is a developer and data scientist in Nairobi who builds websites, systems and AI tools for schools, organisations and small businesses.',
     body,
+    intro: true,
   });
 }
 
