@@ -177,7 +177,7 @@ function home() {
   <div class="wrap strip-inner">
     <span class="eyebrow">Live now</span>
     <div class="strip-items">
-      ${projects.filter(p => p.live).map(p => `<a href="${p.live}" ${ext}>${esc(p.title)}<span>${/Client/.test(p.type) ? 'client' : 'live'}</span></a>`).join('\n      ')}
+      ${projects.filter(p => p.live && p.id !== 'mifugo-ai').map(p => `<a href="${p.live}" ${ext}>${esc(p.title)}<span>${/Client/.test(p.type) ? 'client' : 'live'}</span></a>`).join('\n      ')}
     </div>
   </div>
 </div>
