@@ -619,3 +619,9 @@ html.is-intro-out .intro-inner { transform: translateY(-40px) scale(.94); opacit
 .thanks-next li span { font-family: var(--mono); font-size: .75rem; color: var(--accent); padding-top: .2rem; }
 .thanks-card .btn-row { margin-top: .4rem; }
 @media (prefers-reduced-motion: reduce) { .tm-ring, .tm-check { animation: none; stroke-dashoffset: 0; } }
+
+/* Install the app (shown only where the browser supports installing) */
+.install-btn { margin-top: 1rem; display: inline-flex; align-items: center; gap: .5rem; padding: .55rem .95rem; border-radius: 999px; border: 1px solid var(--line); color: var(--text-2); font-size: .85rem; transition: color .2s, border-color .2s; }
+.install-btn[hidden] { display: none; }
+.install-btn:hover { color: var(--accent); border-color: var(--accent); }
+.install-btn svg { width: 16px; height: 16px; }

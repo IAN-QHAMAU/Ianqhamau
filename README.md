@@ -45,3 +45,8 @@ If the function is unavailable, the form falls back to opening the visitor's ema
 
 - UI sounds in `assets/sfx/` come from [UI SFX](https://github.com/romainsimon/uisfx) and are public domain (CC0, see `assets/sfx/LICENSE.txt`). Visitors can mute them with the speaker button in the header.
 - The Toolbox gravity section uses [Matter.js](https://brm.io/matter-js/) (MIT), saved in `assets/js/vendor/` and loaded only when someone presses "Drop them".
+
+## App (PWA)
+
+The site installs as an app on phones and computers ("Install the app" in the footer, where the browser supports it).
+`npm run pages` also writes `manifest.webmanifest`, `sw.js` and `offline.html`. The service worker loads pages from the network first and falls back to saved copies offline; it never caches `/api/`. CSS and JS links carry a `?v=` fingerprint, so each deploy loads fresh files.

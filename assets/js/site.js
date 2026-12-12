@@ -394,3 +394,23 @@ if (thanksCard) {
     box.hidden = !msg && !(d.needs || []).length;
   }
 }
+
+/* App: register the service worker (offline support) and offer an install button where the browser allows it */
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+}
+const installBtn = document.querySelector('.install-btn');
+let installPrompt = null;
+addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  installPrompt = e;
+  if (installBtn) installBtn.hidden = false;
+});
+if (installBtn) installBtn.addEventListener('click', async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  await installPrompt.userChoice.catch(() => {});
+  installPrompt = null;
+  installBtn.hidden = true;
+});
+addEventListener('appinstalled', () => { if (installBtn) installBtn.hidden = true; });

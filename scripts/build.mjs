@@ -4,6 +4,7 @@
  * Output is committed, so the site deploys as static files with no build step.
  */
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { profile, projects, lab, analyses, services, process, credentials, faq, aboutText } from '../data/site.mjs';
@@ -25,6 +26,9 @@ const ICONS = {
 
 /* ------------------------------------------------------------ layout */
 
+// A short fingerprint of the CSS and JS: changes whenever they change, so browsers fetch the new files
+const VER = createHash('sha1').update(readFileSync(join(ROOT, 'assets/css/site.css'))).update(readFileSync(join(ROOT, 'assets/js/site.js'))).digest('hex').slice(0, 8);
+
 function layout({ title, description, depth = 0, body, path = '', intro = false, noindex = false }) {
   const r = depth ? '../'.repeat(depth) : '';
   const fullTitle = title ? `${title} - ${profile.name}` : `${profile.name} - Designer, developer and data scientist, Nairobi`;
@@ -44,10 +48,15 @@ function layout({ title, description, depth = 0, body, path = '', intro = false,
 <meta property="og:image" content="${profile.siteUrl}/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${r}favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/img/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ian Kamau">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${r}assets/css/site.css">
+<link rel="stylesheet" href="${r}assets/css/site.css?v=${VER}">
 ${intro ? `<script>(function(d){d.classList.add('js');try{if(!sessionStorage.getItem('ik-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('is-intro')}catch(e){}})(document.documentElement)</script>` : ''}
 </head>
 <body>
@@ -70,7 +79,7 @@ ${header(r)}
 ${body}
 </main>
 ${footer(r)}
-<script src="${r}assets/js/site.js" defer></script>
+<script src="${r}assets/js/site.js?v=${VER}" defer></script>
 </body>
 </html>
 `;
@@ -107,6 +116,7 @@ function footer(r) {
     <div>
       <a class="brand" href="${home}"><span class="brand-mark">${MARK}</span><span class="brand-name">${esc(profile.name)}</span></a>
       <p class="small" style="margin-top:.75rem">© 2026 · ${esc(profile.location)}</p>
+      <button class="install-btn" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Install the app</button>
     </div>
     <nav class="footer-links" aria-label="Elsewhere">
       <a href="mailto:${profile.email}">${profile.email}</a>
@@ -503,6 +513,84 @@ function thanks() {
   });
 }
 
+function offline() {
+  // Shown in place of any page, at any depth, so every link and file path must be absolute
+  return absolute(layout({
+    title: 'Offline',
+    description: 'You are offline.',
+    path: 'offline',
+    noindex: true,
+    body: `<section class="wrap lost"><div><div class="lost-face">${AVATAR}</div><p class="eyebrow accent">No connection</p><h1 class="h1">You’re offline.</h1><p class="lead" style="margin-inline:auto">This page hasn’t been saved on your device yet. Check your connection and try again. Pages you’ve already opened still work.</p><div class="btn-row"><a class="btn btn-accent" href="/">Go home</a><button class="btn btn-ghost" type="button" onclick="location.reload()">Try again</button></div></div></section>`,
+  }));
+}
+const absolute = html => html.replace(/(href|src)="(?!https?:|\/|#|mailto:|tel:|data:)(\.\/)?/g, '$1="/');
+
+const manifest = {
+  name: 'Ian Kamau - Designer, developer and data scientist',
+  short_name: 'Ian Kamau',
+  description: 'Websites, systems and AI tools, designed and built in Nairobi.',
+  id: '/',
+  start_url: '/?source=app',
+  scope: '/',
+  display: 'standalone',
+  background_color: '#0F1322',
+  theme_color: '#0F1322',
+  icons: [
+    { src: '/assets/img/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+    { src: '/assets/img/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+    { src: '/assets/img/icons/maskable-192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
+    { src: '/assets/img/icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+  ],
+  shortcuts: [
+    { name: 'Start a project', url: '/#contact', icons: [{ src: '/assets/img/icons/icon-192.png', sizes: '192x192' }] },
+    { name: 'See the work', url: '/#work', icons: [{ src: '/assets/img/icons/icon-192.png', sizes: '192x192' }] },
+  ],
+};
+
+// The service worker: pages try the network first and fall back to the saved copy (then the offline page);
+// files are served from the device and refreshed in the background. The enquiry API is never cached.
+const serviceWorker = (version, precache) => `/* Generated by scripts/build.mjs. Edit there, not here. */
+const CACHE = 'ik-${version}';
+const PRECACHE = ${JSON.stringify(precache, null, 2)};
+
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('ik-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+
+const keep = (req, res) => {
+  if (res && res.ok && !res.redirected && res.type !== 'opaqueredirect') caches.open(CACHE).then(c => c.put(req, res.clone()));
+  return res;
+};
+
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  const fonts = /fonts\\.(googleapis|gstatic)\\.com$/.test(url.hostname);
+  if (url.origin !== location.origin && !fonts) return;
+  if (url.pathname.startsWith('/api/')) return;
+
+  if (req.mode === 'navigate') {
+    e.respondWith(
+      fetch(req).then(res => keep(req, res))
+        .catch(() => caches.match(req, { ignoreSearch: true }).then(hit => hit || caches.match('/offline')))
+    );
+    return;
+  }
+
+  e.respondWith(
+    caches.match(req).then(hit => {
+      const fresh = fetch(req).then(res => keep(req, res)).catch(() => hit);
+      return hit || fresh;
+    })
+  );
+});
+`;
+
 /* ------------------------------------------------------------ write */
 
 const out = (rel, html) => { const f = join(ROOT, rel); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, html); console.log('wrote', rel); };
@@ -510,3 +598,10 @@ out('index.html', home());
 projects.forEach((p, i) => out(`work/${p.id}.html`, caseStudy(p, i)));
 out('404.html', notFound());
 out('thanks.html', thanks());
+out('offline.html', offline());
+out('manifest.webmanifest', JSON.stringify(manifest, null, 2) + '\n');
+{
+  const precache = ['/', '/offline', `/assets/css/site.css?v=${VER}`, `/assets/js/site.js?v=${VER}`, '/favicon.svg', '/assets/img/ian-portrait.webp', '/assets/img/icons/icon-192.png'];
+  const swVersion = createHash('sha1').update(VER).update(readFileSync(join(ROOT, 'index.html'))).digest('hex').slice(0, 10);
+  out('sw.js', serviceWorker(swVersion, precache));
+}
