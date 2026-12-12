@@ -1,0 +1,401 @@
+/**
+ * Every word and link on the site lives here.
+ * Edit this file, then run `npm run build` to regenerate the HTML pages.
+ */
+
+export const profile = {
+  name: 'Ian Kamau',
+  role: 'Developer & Data Scientist',
+  location: 'Nairobi, Kenya',
+  timezone: 'Africa/Nairobi',
+  email: 'kamauian118@gmail.com',
+  github: 'https://github.com/IAN-QHAMAU',
+  linkedin: 'https://www.linkedin.com/in/ian-kamau-ai',
+  siteUrl: 'https://ian-kamau-portfolio.vercel.app',
+  education: 'BSc Data Science, University of Nairobi',
+};
+
+/* ------------------------------------------------------------------ */
+/* WORK: full case studies                                            */
+/* ------------------------------------------------------------------ */
+
+export const projects = [
+  {
+    id: 'mifugo-ai',
+    category: 'ai',
+    title: 'Mifugo AI',
+    year: '2026',
+    type: 'AI product',
+    role: 'Design, build, evaluation',
+    tagline: 'Livestock health triage in Swahili and Sheng that works with no internet.',
+    summary:
+      'A farmer describes a sick animal in Swahili or Sheng, or photographs the symptom, and gets a condition, an isolation instruction and a clear point at which to call a vet. Offline.',
+    stack: ['Python', 'Gemma 4', 'Computer vision', 'Streamlit', 'Ollama'],
+    cover: 'work/mifugo.webp',
+    tint: '#E6EBE2',
+    live: 'https://mifugo-ai.streamlit.app/',
+    code: 'https://github.com/IAN-QHAMAU/mifugo-ai',
+    outcomes: [
+      ['9', 'conditions across cattle, goats, sheep and poultry'],
+      ['0', 'internet needed after setup'],
+      ['100%', 'target recall on zoonotic danger cases'],
+    ],
+    problem:
+      'Livestock illness on smallholder farms often goes unnoticed until it is severe, and vets are far apart. Farmers describe what they see in everyday Swahili or Sheng, which most software cannot read. And for some diseases, like anthrax, a wrong "monitor at home" puts people in danger too.',
+    approach:
+      'I started from what a farmer actually has: a phone, their own words and a photo. The app reads a description written in mixed Swahili and Sheng, asks one follow-up question if something important is missing, and can draw a box around the photographed area (the lower eyelid, for example) to look closely at it.',
+    build:
+      'The rule I built around: the language model understands, Python decides. Gemma turns messy text and photos into structured facts. A Python rules engine owns every threshold, verdict and safety instruction, including FAMACHA anaemia scoring. The anthrax warning has two independent triggers, so it still fires even if the model fails completely.',
+    decisions: [
+      'Chose Gemma for its small size: it runs on a laptop or low-end machine with no connection.',
+      'The model is never allowed to write a safety instruction. Every warning is fixed text in the code, so it can be checked.',
+      'No drug names or doses anywhere. Medicine misuse in livestock is a real problem, so the app only gives actions: isolate, do not move, report, get help.',
+      'Measured it on escalation and zoonotic recall, not just accuracy. Naming the wrong disease but escalating is a safe failure. Naming the right one and saying "wait" is not.',
+    ],
+    figures: [
+      ['work/mifugo-2.webp', 'The diagnosis card: condition, Swahili name, confidence and isolation status.'],
+      ['work/mifugo-3.webp', 'After the diagnosis, a numbered action plan and who to contact.'],
+    ],
+  },
+  {
+    id: 'roy-ndungu-foundation',
+    category: 'web',
+    title: "Roy Ndung'u Foundation",
+    year: '2025',
+    type: 'Client website',
+    role: 'Developer',
+    tagline: 'A trustworthy home online for a nonprofit, with a working donation flow.',
+    summary:
+      'The foundation had no website. I built one that explains the work clearly, earns a donor’s trust and lets people give by card or mobile money.',
+    stack: ['HTML', 'CSS', 'JavaScript', 'Paystack'],
+    cover: 'work/roy.webp',
+    tint: '#EEE6D8',
+    live: 'https://www.royndungufoundation.org/',
+    code: null,
+    outcomes: [
+      ['Live', 'in production for the foundation'],
+      ['M-Pesa', 'and card donations through Paystack'],
+      ['Static', 'site, so hosting costs stay near zero'],
+    ],
+    problem:
+      'The foundation had no online presence. Donors and community members had no simple way to learn about the work or to contribute to it.',
+    approach:
+      'A clear order of information: what the foundation does, who it helps, and how a visitor can get involved or donate. The design had to feel calm and trustworthy, because people are being asked for money.',
+    build:
+      'Plain HTML, CSS and JavaScript. Donations go through Paystack’s JavaScript API, and every payment is checked on the server before it counts.',
+    decisions: [
+      'Chose Paystack over Stripe for local bank support and M-Pesa, which Kenyan donors actually use.',
+      'Kept the site static so the organisation pays almost nothing to host it.',
+      'Built mobile-first: most web traffic in Kenya is on phones.',
+    ],
+    figures: [],
+  },
+  {
+    id: 'unitvault',
+    category: 'systems',
+    title: 'UnitVault',
+    year: '2026',
+    type: 'Product',
+    role: 'Design, build',
+    tagline: 'Past papers and notes for university students, organised by unit code.',
+    summary:
+      'Notes and past papers indexed by programme, year and unit code. Find your unit, preview the PDF in the browser and download it. Save what you need to your own vault.',
+    stack: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Row-level security'],
+    cover: 'work/unitvault.webp',
+    tint: '#E3E8EF',
+    live: 'https://unit-vault.vercel.app/',
+    code: 'https://github.com/IAN-QHAMAU/Unitvault',
+    outcomes: [
+      ['3 levels', 'programme → year → unit code'],
+      ['In-browser', 'PDF preview, no downloads needed to check'],
+      ['RLS', 'access rules enforced in the database'],
+    ],
+    problem:
+      'Course materials live in group chats. By exam week the PDF from Week 3 is gone ("File no longer exists"), and students end up asking five people for the same notes.',
+    approach:
+      'I modelled it on how students actually look for things: by programme, then year, then unit code. Anyone can browse. A free account lets you save resources to a personal vault.',
+    build:
+      'Next.js App Router and TypeScript on the front. Supabase provides login, the PostgreSQL database and file storage. An admin area lets materials be added without touching code.',
+    decisions: [
+      'Chose Supabase over Firebase because programmes, units and resources are relational data.',
+      'Put access rules in the database with row-level security, not only in the app, so a bug in the UI cannot leak someone’s vault.',
+    ],
+    figures: [],
+  },
+  {
+    id: 'shee-digital',
+    category: 'systems',
+    title: 'Shee Digital',
+    year: '2025',
+    type: 'Client system',
+    role: 'Developer',
+    tagline: 'Bookings, payment and confirmation emails without anyone in the loop.',
+    summary:
+      'A service business was taking bookings by message and memory. Now a client picks a service, pays and gets a confirmation email automatically.',
+    stack: ['JavaScript', 'Paystack', 'Webhooks', 'Email automation'],
+    cover: 'work/shee.webp',
+    tint: '#EFE3E3',
+    live: 'https://sheedigital.com/',
+    code: null,
+    outcomes: [
+      ['0', 'manual steps between booking and confirmation'],
+      ['Verified', 'payments via server-side webhook'],
+      ['Editable', 'by staff without touching code'],
+    ],
+    problem:
+      'Bookings arrived by message and were tracked from memory. The goal: take a booking, take the payment and send a confirmation, every time, without someone doing it by hand.',
+    approach:
+      'I mapped the whole path from choosing a service to receiving a confirmation before writing any code, including what should happen when something fails.',
+    build:
+      'A booking form collects the details. Paystack’s popup takes the payment. A webhook confirms the payment on the server and triggers the confirmation email.',
+    decisions: [
+      'Wrote down a manual fallback for the rare cases where automation fails, so no booking is lost.',
+      'Built the form so non-technical staff can edit services and prices themselves.',
+    ],
+    figures: [],
+  },
+  {
+    id: 'the-14',
+    category: 'systems',
+    title: 'THE 14',
+    year: '2026',
+    type: 'Real-time app',
+    role: 'Design, build',
+    tagline: 'A live quiz game for up to 14 phones, run by one Game Master.',
+    summary:
+      'Players join on their phones with a 5-letter code, no accounts. One Game Master runs the room: category, questions, reveals and a live podium at the end.',
+    stack: ['Next.js', 'TypeScript', 'Supabase Realtime', 'Tailwind CSS', 'PWA'],
+    cover: 'work/the14.webp',
+    tint: '#ECEAE6',
+    live: 'https://the-14.vercel.app/',
+    code: null,
+    outcomes: [
+      ['14', 'players plus a Game Master'],
+      ['137', 'questions across 11 categories'],
+      ['Server', 'decides scores and game state'],
+    ],
+    problem:
+      'Quiz nights usually mean one shared screen and someone keeping score by hand. THE 14 puts the game on every player’s phone and lets one person run the room.',
+    approach:
+      'Players join with a code, a name and an emoji. The Game Master picks a category and the number of questions, then moves everyone through each question, the reveal and the rankings.',
+    build:
+      'Next.js with Supabase for the database and live updates. Every stage of the game is decided on the server, so a player who drops out rejoins at the right point.',
+    decisions: [
+      'The correct answer never reaches players’ phones until the Game Master reveals it, so nobody can cheat by inspecting the page.',
+      'Scores are calculated on the server. The first three correct answers earn a speed bonus.',
+      'Double answers are blocked in the database itself.',
+      'Installs on a phone as an app and opens fullscreen.',
+    ],
+    figures: [
+      ['work/the14-master.webp', 'The Game Master view: create a game, share the code, run each question.'],
+    ],
+  },
+  {
+    id: 'fliq',
+    category: 'web',
+    title: 'fliq',
+    year: '2026',
+    type: 'Installable web app',
+    role: 'Design, build',
+    tagline: 'A pocket movie house: discover films, watch your own files offline, find where to stream.',
+    summary:
+      'An installable web app for finding films and series, playing your own video files at full quality with no connection, and seeing where new releases can be streamed legally in Kenya.',
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'TMDB API', 'PWA'],
+    cover: null,
+    tint: '#E7E4EE',
+    live: null,
+    code: 'https://github.com/IAN-QHAMAU/fliq',
+    outcomes: [
+      ['Offline', 'playback of your own files'],
+      ['KE', 'default region for streaming availability'],
+      ['PWA', 'installs and opens video files from the phone'],
+    ],
+    problem:
+      'Finding something to watch means jumping between apps, and data is expensive. People also keep films on their phones that most players handle badly.',
+    approach:
+      'One place for three jobs: discover (trending, top rated, by mood), watch your own library offline, and see legal streaming, rent and buy options for your country.',
+    build:
+      'Next.js and React with TypeScript. Film data comes from TMDB, streaming availability from JustWatch through TMDB, and public-domain classics from the Internet Archive. Your own files are stored on the device and never uploaded.',
+    decisions: [
+      'Library and Classics work without any API key, so the core of the app still works if a service goes down.',
+      'Built a proper player: resume, subtitles, speed, picture-in-picture, double-tap to seek and lock-screen controls.',
+      'Registered as an app on Android so you can "Open with fliq" and share videos straight into it.',
+    ],
+    figures: [],
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* LAB: smaller builds and experiments                                */
+/* ------------------------------------------------------------------ */
+
+export const lab = [
+  {
+    id: 'quantum-rps',
+    title: 'Quantum Rock, Paper, Scissors',
+    kind: 'Quantum computing',
+    year: '2026',
+    summary:
+      'Qiskit Fall Fest Nairobi 2026, Challenge 07. The computer’s move comes from measuring qubits. The hard part: two qubits give four outcomes, but the game has three. I designed a circuit that makes all three equally likely, then ran it on IBM’s real 156-qubit ibm_fez.',
+    facts: ['Rock 34.3% · Paper 32.9% · Scissors 32.2% on real hardware', 'Ry + controlled-H circuit: fair by design, no wasted runs', '10,000 shots per approach, four approaches compared'],
+    tags: ['Qiskit', 'Python', 'IBM Quantum'],
+    image: 'lab/quantum-rps.webp',
+    live: 'https://ian-qhamau.github.io/qff26-quantum-rock-paper-scissors/',
+    code: 'https://github.com/IAN-QHAMAU/qff26-quantum-rock-paper-scissors',
+  },
+  {
+    id: 'gridlock',
+    title: 'Gridlock',
+    kind: 'Multiplayer game',
+    year: '2026',
+    summary:
+      'Tic-tac-toe taken seriously. Four computer levels, the hardest of which cannot lose. Or share a five-letter room code and play a friend anywhere. Every game is saved with stats, badges and replays.',
+    facts: ['77 automated tests, including proof that Impossible never loses', '3×3, 4×4 and 5×5 boards', 'Online rooms with chat'],
+    tags: ['Python', 'Streamlit', 'Supabase'],
+    image: 'lab/gridlock.webp',
+    live: 'https://gridlock-tic-tac-toe.streamlit.app/',
+    code: 'https://github.com/IAN-QHAMAU/gridlock',
+  },
+  {
+    id: 'finance-dashboard',
+    title: 'Smart Finance Dashboard',
+    kind: 'Finance tool',
+    year: '2026',
+    summary:
+      'Budgets by percentage instead of fixed amounts, so it works at any income. Add transactions or upload a CSV, and get a health score and a weekly summary.',
+    facts: ['50/30/20 budget with warnings', 'Financial health score', 'Runs fully in the browser'],
+    tags: ['React', 'Vite', 'Charts'],
+    image: 'lab/finance-dashboard.webp',
+    live: 'https://ian-qhamau.github.io/Personal-Finance-Tracker/',
+    code: 'https://github.com/IAN-QHAMAU/Personal-Finance-Tracker',
+  },
+  {
+    id: 'fixture-board',
+    title: 'Fixture Board',
+    kind: 'Tournament tool',
+    year: '2026',
+    summary:
+      'A football tournament manager. Add teams, generate round-robin fixtures, enter scores and watch the table rank itself by points, goal difference and goals scored.',
+    facts: ['Round-robin scheduler with byes', 'Saves progress in the browser', 'Nothing to install'],
+    tags: ['JavaScript', 'HTML', 'CSS'],
+    image: 'lab/fixture-board.webp',
+    live: 'https://ian-qhamau.github.io/Fixture-board/',
+    code: 'https://github.com/IAN-QHAMAU/Fixture-board',
+  },
+  {
+    id: 'countdown',
+    title: 'Countdown Clock',
+    kind: 'Timer',
+    year: '2026',
+    summary:
+      'A countdown timer with a live clock and a ring that fills as time passes. Built from eight small components and two hooks.',
+    facts: ['Presets from 5 minutes to 3 hours', 'Pause, resume, reset'],
+    tags: ['React', 'SVG'],
+    image: 'lab/countdown.webp',
+    live: 'https://ian-qhamau.github.io/countdown-clock/',
+    code: 'https://github.com/IAN-QHAMAU/countdown-clock',
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* DATA ANALYSES                                                      */
+/* ------------------------------------------------------------------ */
+
+export const analyses = [
+  {
+    title: 'Personal Finance',
+    stat: '167%',
+    statLabel: 'expense-to-income ratio',
+    question: 'Five years of transactions: is this budget tight, or broken?',
+    finding: 'Only 12 of 60 months ended positive. Travel was the biggest leak, and the top three categories took 40% of all spending.',
+    stack: ['Python', 'Pandas', 'Seaborn'],
+    image: 'data/finance-2.webp',
+    live: 'https://ian-qhamau.github.io/personal_finance-EDA/',
+    code: 'https://github.com/IAN-QHAMAU/personal_finance-EDA',
+  },
+  {
+    title: 'Transport Delays',
+    stat: '5',
+    statLabel: 'patterns behind late arrivals',
+    question: 'Are late arrivals random, or is there a pattern an operator could fix?',
+    finding: 'Delays follow the clock, the weather and event days, and a small set of routes causes a large share of them. Fix those first.',
+    stack: ['Python', 'Jupyter', 'Matplotlib'],
+    image: 'data/transport-2.webp',
+    live: 'https://ian-qhamau.github.io/public-transport-delays_EDA/',
+    code: 'https://github.com/IAN-QHAMAU/public-transport-delays_EDA',
+  },
+  {
+    title: 'Student Productivity',
+    stat: '5,000',
+    statLabel: 'student records, 21 variables',
+    question: 'Which everyday habits actually move exam results?',
+    finding: 'Focus lifts results. Burnout and heavy social media pull them down. Two levers matter most: raise focus, lower burnout.',
+    stack: ['Python', 'Pandas', 'Seaborn'],
+    image: 'data/student-2.webp',
+    live: 'https://ian-qhamau.github.io/student-productivity-EDA/',
+    code: 'https://github.com/IAN-QHAMAU/student-productivity-EDA',
+  },
+  {
+    title: 'Spotify Tracks',
+    stat: '114k',
+    statLabel: 'tracks across genres',
+    question: 'What sound, mood and length line up with a popular track?',
+    finding: 'Popularity clusters by a genre’s energy and mood. Pop has the highest median and the widest spread. Mid-length tracks do best.',
+    stack: ['Python', 'Pandas', 'Matplotlib'],
+    image: 'data/spotify-2.webp',
+    live: 'https://ian-qhamau.github.io/Spotify-tracks-EDA/',
+    code: 'https://github.com/IAN-QHAMAU/Spotify-tracks-EDA',
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* SERVICES / PROCESS                                                 */
+/* ------------------------------------------------------------------ */
+
+export const services = [
+  {
+    title: 'Websites that do a job',
+    text: 'Clear, fast, mobile-first sites for organisations, schools and small businesses, with forms and M-Pesa or card payments built in.',
+    items: ['Information architecture', 'Online forms and admissions', 'Paystack / M-Pesa payments', 'Domain and deployment'],
+    proof: [['Roy Ndung’u Foundation', 'work/roy-ndungu-foundation.html'], ['Shee Digital', 'work/shee-digital.html']],
+  },
+  {
+    title: 'Systems and internal tools',
+    text: 'Software that replaces the spreadsheet, the notebook and the WhatsApp thread: bookings, records, dashboards and real-time apps.',
+    items: ['Logins and roles', 'Databases with access rules', 'Automated emails and webhooks', 'Admin panels'],
+    proof: [['UnitVault', 'work/unitvault.html'], ['THE 14', 'work/the-14.html']],
+  },
+  {
+    title: 'Data and AI',
+    text: 'Analysis that ends in a decision, and AI features designed so people can rely on them: clear rules, checked outputs, safe failures.',
+    items: ['Exploratory analysis and reports', 'Dashboards', 'Language and vision models', 'Evaluation'],
+    proof: [['Mifugo AI', 'work/mifugo-ai.html'], ['Data analyses', 'index.html#data']],
+  },
+];
+
+export const process = [
+  ['Understand', 'I start by learning how you work today and what is costing you time or money. No quote until I understand the problem.'],
+  ['Map', 'A simple plan of screens and steps that you can react to before anything is built.'],
+  ['Build', 'Short rounds with something working to look at each week. Mobile-first, tested and secure by default.'],
+  ['Hand over', 'You get the code, the logins and a short guide your team can follow. I stay reachable for fixes.'],
+];
+
+/* ------------------------------------------------------------------ */
+/* CREDIBILITY + FAQ                                                  */
+/* ------------------------------------------------------------------ */
+
+export const credentials = [
+  ['University of Nairobi', 'BSc Data Science'],
+  ['IBM Quantum hardware', 'Qiskit Fall Fest Nairobi 2026, Challenge 07, run on the 156-qubit ibm_fez'],
+  ['FlyRank', 'Frontend AI Engineering Internship, 2026'],
+  ['In production', "Roy Ndung’u Foundation and Shee Digital, live since 2025"],
+];
+
+export const faq = [
+  ['Do you work with small organisations, schools and new businesses?', 'Yes, that is most of my work. I like projects where a simple, well-built system saves real hours every week. Starting small is fine. We can begin with one thing that matters and grow from there.'],
+  ['Can you take payments by M-Pesa?', 'Yes. I integrate Paystack, which supports M-Pesa and cards, and every payment is verified on the server before it counts.'],
+  ['How do we start?', 'A short call or a message. I ask how you work today and what is slowing you down, then send a simple written plan of what I would build. No commitment until you are happy with the plan.'],
+  ['Who owns the website or system?', 'You do. You get the code, the accounts and a short guide your team can follow.'],
+  ['What happens if something breaks after launch?', 'I stay reachable for fixes. Before handover I write down how each part works and what to do if something fails, so you are never stuck.'],
+  ['Will it work on phones?', 'Everything I build is designed for phones first, because that is how most people in Kenya use the web, often on limited data.'],
+];

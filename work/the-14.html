@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE 14 — Ian Kamau</title>
+<meta name="description" content="Players join on their phones with a 5-letter code, no accounts. One Game Master runs the room: category, questions, reveals and a live podium at the end.">
+<meta name="author" content="Ian Kamau">
+<meta name="theme-color" content="#0B0C0B">
+<link rel="canonical" href="https://ian-kamau-portfolio.vercel.app/work/the-14.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="THE 14 — Ian Kamau">
+<meta property="og:description" content="Players join on their phones with a 5-letter code, no accounts. One Game Master runs the room: category, questions, reveals and a live podium at the end.">
+<meta property="og:image" content="https://ian-kamau-portfolio.vercel.app/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="Ian Kamau, home">
+      <span class="brand-mark" aria-hidden="true">IK</span>
+      <span class="brand-name">Ian Kamau</span>
+      <span class="brand-role">Developer &amp; Data Scientist</span>
+    </a>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="../#work">Work</a></li>
+        <li><a class="nav-link" href="../#services">Services</a></li>
+        <li><a class="nav-link" href="../#about">About</a></li>
+        <li><a class="nav-link" href="../#faq">FAQ</a></li>
+      </ul>
+      <a class="btn btn-accent btn-sm" href="../#contact">Start a project <span class="arrow" aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="case-head">
+  <div class="wrap">
+    <nav class="crumbs eyebrow" aria-label="Breadcrumb"><a href="../#work">Work</a><span aria-hidden="true">/</span><span>THE 14</span></nav>
+    <h1 class="h1 reveal">THE 14</h1>
+    <p class="lead reveal">Players join on their phones with a 5-letter code, no accounts. One Game Master runs the room: category, questions, reveals and a live podium at the end.</p>
+    <div class="btn-row reveal" style="margin-bottom:2.5rem">
+      <a class="btn btn-accent" href="https://the-14.vercel.app/" target="_blank" rel="noopener noreferrer">Visit live site <span class="arrow" aria-hidden="true">↗</span></a>
+      
+    </div>
+    <dl class="case-meta">
+      <div><dt class="eyebrow">Type</dt><dd>Real-time app</dd></div>
+      <div><dt class="eyebrow">Role</dt><dd>Design, build</dd></div>
+      <div><dt class="eyebrow">Year</dt><dd>2026</dd></div>
+      <div><dt class="eyebrow">Stack</dt><dd>Next.js, TypeScript, Supabase Realtime, Tailwind CSS, PWA</dd></div>
+    </dl>
+    <div class="case-cover reveal"><div class="work-media" style="--tint:#ECEAE6"><div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>the-14.vercel.app</span></div><img src="../assets/img/work/the14.webp" alt="THE 14 interface" loading="lazy" decoding="async" width="1400" height="800"></div></div></div>
+    <div class="outcomes">
+      <div class="outcome reveal"><div class="outcome-value">14</div><div class="outcome-label">players plus a Game Master</div></div>
+      <div class="outcome reveal"><div class="outcome-value">137</div><div class="outcome-label">questions across 11 categories</div></div>
+      <div class="outcome reveal"><div class="outcome-value">Server</div><div class="outcome-label">decides scores and game state</div></div>
+    </div>
+    <div class="case-body">
+      <nav class="case-toc" aria-label="On this page">
+        <a href="#problem"><span>01</span>The problem</a>
+        <a href="#approach"><span>02</span>The approach</a>
+        <a href="#build"><span>03</span>What I built</a>
+        <a href="#decisions"><span>04</span>Key decisions</a>
+      </nav>
+      <div>
+        <section class="case-section" id="problem">
+          <p class="eyebrow">01 — The problem</p>
+          <p>Quiz nights usually mean one shared screen and someone keeping score by hand. THE 14 puts the game on every player’s phone and lets one person run the room.</p>
+          
+        </section>
+        <section class="case-section" id="approach">
+          <p class="eyebrow">02 — The approach</p>
+          <p>Players join with a code, a name and an emoji. The Game Master picks a category and the number of questions, then moves everyone through each question, the reveal and the rankings.</p>
+          
+        </section>
+        <section class="case-section" id="build">
+          <p class="eyebrow">03 — What I built</p>
+          <p>Next.js with Supabase for the database and live updates. Every stage of the game is decided on the server, so a player who drops out rejoins at the right point.</p>
+          <figure class="figure"><div class="figure-img"><img src="../assets/img/work/the14-master.webp" alt="The Game Master view: create a game, share the code, run each question." loading="lazy" decoding="async"></div><figcaption>The Game Master view: create a game, share the code, run each question.</figcaption></figure>
+        </section>
+        <section class="case-section" id="decisions">
+          <p class="eyebrow">04 — Key decisions</p>
+          <ol class="decisions"><li>The correct answer never reaches players’ phones until the Game Master reveals it, so nobody can cheat by inspecting the page.</li><li>Scores are calculated on the server. The first three correct answers earn a speed bonus.</li><li>Double answers are blocked in the database itself.</li><li>Installs on a phone as an app and opens fullscreen.</li></ol>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="wrap" style="display:grid;gap:1.25rem">
+  <div class="case-cta">
+    <div><p class="eyebrow">Need something like this?</p><h2 class="h3">Let’s talk about what you’re building.</h2></div>
+    <a class="btn" href="../#contact">Start a project <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+  <a class="next-project" href="fliq.html">
+    <div><p class="eyebrow" style="margin-bottom:.6rem">Next case study</p><h2 class="h2">fliq</h2><p class="body" style="margin-top:.5rem">A pocket movie house: discover films, watch your own files offline, find where to stream.</p></div>
+    <span class="btn btn-ghost">Read <span class="arrow" aria-hidden="true">→</span></span>
+  </a>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">IK</span><span class="brand-name">Ian Kamau</span></a>
+      <p class="small" style="margin-top:.75rem">© 2026 · Nairobi, Kenya</p>
+    </div>
+    <nav class="footer-links" aria-label="Elsewhere">
+      <a href="mailto:kamauian118@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/ian-kamau-ai" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/IAN-QHAMAU" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="../#work">Work</a>
+      <a href="../#contact">Start a project</a>
+    </nav>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
