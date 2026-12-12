@@ -84,3 +84,52 @@ if (tocLinks.length && 'IntersectionObserver' in window) {
   }, { rootMargin: '-30% 0px -60% 0px' });
   map.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
 }
+
+/* Custom cursor: amber dot + trailing ring, grows over links, "View" over project cards */
+const cursor = document.querySelector('.cursor');
+const fine = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+if (cursor && fine.matches) {
+  document.documentElement.classList.add('has-cursor');
+  const dot = cursor.querySelector('.cursor-dot');
+  const ring = cursor.querySelector('.cursor-ring');
+  const label = cursor.querySelector('.cursor-label');
+  let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
+  addEventListener('pointermove', e => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+    cursor.classList.remove('is-hidden');
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => cursor.classList.add('is-hidden'));
+  addEventListener('pointerdown', () => cursor.classList.add('is-down'));
+  addEventListener('pointerup', () => cursor.classList.remove('is-down'));
+  const loop = () => {
+    rx += (mx - rx) * 0.2; ry += (my - ry) * 0.2;
+    ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+    requestAnimationFrame(loop);
+  };
+  loop();
+  document.addEventListener('pointerover', e => {
+    const view = e.target.closest('[data-cursor]');
+    const text = e.target.closest('input, textarea');
+    const link = e.target.closest('a, button, summary, label, [role="button"]');
+    cursor.classList.toggle('is-view', !!view);
+    cursor.classList.toggle('is-text', !view && !!text);
+    cursor.classList.toggle('is-link', !view && !text && !!link);
+    label.textContent = view ? view.dataset.cursor : '';
+  });
+}
+
+/* Illustrated Ian: eyes follow the pointer */
+const avatars = [...document.querySelectorAll('.avatar')];
+if (avatars.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  addEventListener('pointermove', e => {
+    avatars.forEach(svg => {
+      const r = svg.getBoundingClientRect();
+      if (!r.width) return;
+      const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * 0.45);
+      const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 300);
+      const pupils = svg.querySelector('.avatar-pupils');
+      if (pupils) pupils.style.transform = `translate(${(dx / d) * 3.2 * k}px, ${(dy / d) * 2 * k}px)`;
+    });
+  }, { passive: true });
+}
