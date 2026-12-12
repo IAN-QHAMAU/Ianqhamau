@@ -6,7 +6,7 @@ document.documentElement.classList.add('js');
 const SFX = (() => {
   const src = (document.currentScript && document.currentScript.getAttribute('src')) || 'assets/js/site.js';
   const base = src.replace(/js\/site\.js.*$/, 'sfx/');
-  const names = ['hover', 'press', 'select', 'toggle-on', 'toggle-off', 'water', 'bump', 'grab', 'throw', 'fall', 'send', 'success', 'error'];
+  const names = ['hover', 'press', 'select', 'toggle-on', 'toggle-off', 'bump', 'grab', 'throw', 'fall', 'send', 'success', 'error'];
   let ctx = null, on = true, last = {};
   try { on = localStorage.getItem('ik-sound') !== 'off'; } catch (e) {}
   const buffers = {};
@@ -91,7 +91,12 @@ if ('IntersectionObserver' in window) {
 
 /* Logo intro, then the hero settles in once its assets are ready */
 const root = document.documentElement;
-const heroIn = () => document.querySelectorAll('.hero .reveal').forEach(el => el.classList.add('in'));
+// The brush strokes sweep in first, then the hero content rises once the paint has landed
+const heroIn = () => {
+  const hero = document.querySelector('.hero');
+  if (hero) hero.classList.add('is-painted');
+  setTimeout(() => document.querySelectorAll('.hero .reveal').forEach(el => el.classList.add('in')), 650);
+};
 if (root.classList.contains('is-intro')) {
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const loaded = new Promise(r => document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true }));
@@ -237,95 +242,6 @@ if (cursor && fine.matches) {
     else if (mode === 'link') tag.textContent = link.target === '_blank' ? 'Open ↗' : '';
     else readout();
   });
-}
-
-/* Hero water: a small wave simulation. The pointer leaves a wake, a click drops a stone,
-   and the odd raindrop lands on its own. Light catches the wave crests; troughs go darker. */
-const water = document.querySelector('.hero-water');
-if (water) {
-  const hero = water.parentElement;
-  const ctx = water.getContext('2d');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const CELL = 6, DAMP = 0.982;
-  let W = 0, H = 0, cols = 0, rows = 0, cur, prev, off, octx, img, raf = 0, visible = true, calm = 0, lastAmbient = 0, lx = null, ly = null;
-
-  const layout = () => {
-    const r = hero.getBoundingClientRect();
-    W = Math.ceil(r.width); H = Math.ceil(r.height);
-    cols = Math.ceil(W / CELL) + 2; rows = Math.ceil(H / CELL) + 2;
-    cur = new Float32Array(cols * rows); prev = new Float32Array(cols * rows);
-    off = document.createElement('canvas'); off.width = cols; off.height = rows;
-    octx = off.getContext('2d'); img = octx.createImageData(cols, rows);
-    water.width = W; water.height = H;
-    ctx.clearRect(0, 0, W, H);
-  };
-  const drop = (x, y, radius, strength) => {
-    const cx = x / CELL + 1, cy = y / CELL + 1;
-    for (let j = -radius; j <= radius; j++) for (let i = -radius; i <= radius; i++) {
-      const d = Math.hypot(i, j) / radius;
-      if (d > 1) continue;
-      const gx = Math.round(cx + i), gy = Math.round(cy + j);
-      if (gx < 1 || gy < 1 || gx >= cols - 1 || gy >= rows - 1) continue;
-      cur[gy * cols + gx] -= strength * (0.5 + 0.5 * Math.cos(d * Math.PI));
-    }
-    calm = 0; start();
-  };
-  const step = () => {
-    let energy = 0;
-    for (let y = 1; y < rows - 1; y++) for (let x = 1, i = y * cols + 1; x < cols - 1; x++, i++) {
-      const v = ((cur[i - 1] + cur[i + 1] + cur[i - cols] + cur[i + cols]) * 0.5 - prev[i]) * DAMP;
-      prev[i] = v; energy += v < 0 ? -v : v;
-    }
-    const t = cur; cur = prev; prev = t;
-    return energy / (cols * rows);
-  };
-  const render = () => {
-    const px = img.data;
-    for (let y = 1; y < rows - 1; y++) for (let x = 1, i = y * cols + 1; x < cols - 1; x++, i++) {
-      const shade = (cur[i - 1] - cur[i + 1]) * 0.55 + (cur[i - cols] - cur[i + cols]) * 0.8;
-      const p = i * 4;
-      if (shade > 0) { px[p] = 247; px[p + 1] = 214; px[p + 2] = 160; px[p + 3] = Math.min(120, shade * 72); }
-      else { px[p] = 4; px[p + 1] = 6; px[p + 2] = 14; px[p + 3] = Math.min(140, -shade * 80); }
-    }
-    octx.putImageData(img, 0, 0);
-    ctx.clearRect(0, 0, W, H);
-    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(off, 1, 1, cols - 2, rows - 2, 0, 0, (cols - 2) * CELL, (rows - 2) * CELL);
-  };
-  const loop = now => {
-    raf = 0;
-    if (!visible || document.hidden) return;
-    if (!document.documentElement.classList.contains('is-intro') && now - lastAmbient > 2400) {
-      lastAmbient = now; drop(Math.random() * W, Math.random() * H, 4, 2.6);
-    }
-    const e = step(); render();
-    calm = e < 0.002 ? calm + 1 : 0;
-    if (calm < 90) raf = requestAnimationFrame(loop);
-    else setTimeout(start, 1200);
-  };
-  const start = () => { if (!still && !raf && visible) raf = requestAnimationFrame(loop); };
-
-  layout();
-  if (!still) {
-    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 150); });
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; start(); }).observe(hero);
-    document.addEventListener('visibilitychange', start);
-    hero.addEventListener('pointermove', e => {
-      const r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-      if (lx !== null) {
-        const d = Math.hypot(x - lx, y - ly), n = Math.min(8, Math.ceil(d / (CELL * 2)));
-        for (let k = 1; k <= n; k++) drop(lx + (x - lx) * k / n, ly + (y - ly) * k / n, 3, Math.min(2.2, 0.6 + d * 0.03));
-      }
-      lx = x; ly = y;
-    }, { passive: true });
-    hero.addEventListener('pointerleave', () => { lx = ly = null; });
-    hero.addEventListener('pointerdown', e => {
-      const r = hero.getBoundingClientRect();
-      drop(e.clientX - r.left, e.clientY - r.top, 7, 9);
-      if (!e.target.closest('a, button')) SFX.play('water', 0.5, 0.9 + Math.random() * 0.2);
-    });
-    start();
-  }
 }
 
 /* Illustrated Ian: eyes follow the pointer */
