@@ -126,7 +126,7 @@ export const projects = [
       'A Fit Check page carries the size chart and how to measure, which answers the most common question before it is asked.',
     ],
     figures: [
-      ['work/bibo-home.webp', 'The homepage: ready pieces, the bouquet builder and delivery in one screen.'],
+      ['work/bibo-yarnbar.webp', 'The Yarn Bar: pick a piece, choose the yarn for each part and watch the preview change.'],
       ['work/bibo-shop.webp', 'Fresh off the hook: each product shows its designs and adds to the bag in one tap.'],
     ],
   },
