@@ -29,3 +29,14 @@ The generated HTML is committed, so Vercel or GitHub Pages serve it as is. No bu
 ## Adding a project
 
 Add an object to `projects` in `data/site.mjs` (copy an existing one), put a screenshot in `assets/img/work/`, run `npm run pages`. A new case study page appears at `work/<id>.html`, and its card shows up on the home page and in the filter.
+
+## Enquiry form (Resend)
+
+The contact form posts to `api/enquiry.js`, a Vercel serverless function that emails each enquiry through [Resend](https://resend.com). Replying to the email answers the visitor directly.
+
+1. Sign up at resend.com with **kamauian118@gmail.com** and create an API key.
+2. In Vercel: Project → Settings → Environment Variables, add `RESEND_API_KEY` with that key, then redeploy.
+
+Until a domain is verified in Resend, mail is sent from `onboarding@resend.dev`, which Resend only delivers to the address the account was created with. That is why the account must use the same email the enquiries go to. With a verified domain, also set `ENQUIRY_FROM` (for example `Ian Kamau <hello@yourdomain.com>`). `ENQUIRY_TO` changes the inbox.
+
+If the function is unavailable, the form falls back to opening the visitor's email app with the message filled in.

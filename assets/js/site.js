@@ -51,23 +51,55 @@ if (clocks.length) {
 /* Enquiry form: composes an email in the visitor's own mail app (no backend, nothing stored) */
 const form = document.getElementById('enquiry');
 if (form) {
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const d = new FormData(form);
-    const needs = d.getAll('need');
-    const name = (d.get('name') || '').toString().trim();
-    const org = (d.get('org') || '').toString().trim();
+  const started = Date.now();
+  const status = form.querySelector('[data-status]');
+  const button = form.querySelector('button[type="submit"]');
+  const defaultNote = status.textContent;
+  const say = (msg, kind) => { status.textContent = msg; status.className = `form-note${kind ? ` is-${kind}` : ''}`; };
+
+  const mailtoFallback = d => {
+    const name = d.name, org = d.org;
     const subject = `Project enquiry${org ? ` from ${org}` : name ? ` from ${name}` : ''}`;
-    const body = [
-      `Hi Ian,`,
-      ``,
-      (d.get('message') || '').toString().trim(),
-      ``,
-      needs.length ? `What we need: ${needs.join(', ')}` : '',
-      `Name: ${name}`,
-      org ? `Organisation: ${org}` : '',
+    const body = [`Hi Ian,`, ``, d.message, ``,
+      d.needs.length ? `What we need: ${d.needs.join(', ')}` : '',
+      `Name: ${name}`, org ? `Organisation: ${org}` : '', d.phone ? `Phone: ${d.phone}` : '',
     ].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n');
     window.location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = new FormData(form);
+    const data = {
+      name: (f.get('name') || '').toString().trim(),
+      org: (f.get('org') || '').toString().trim(),
+      email: (f.get('email') || '').toString().trim(),
+      phone: (f.get('phone') || '').toString().trim(),
+      message: (f.get('message') || '').toString().trim(),
+      needs: f.getAll('need').map(String),
+      website: (f.get('website') || '').toString(),
+      t: started,
+    };
+    button.disabled = true;
+    say('Sending…');
+    try {
+      const r = await fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      const out = await r.json().catch(() => ({}));
+      if (r.ok && out.ok) {
+        form.reset();
+        say(`Thanks ${data.name.split(' ')[0] || ''}, it’s in my inbox. I’ll reply to ${data.email}.`.replace(' ,', ','), 'ok');
+      } else if (r.status === 400) {
+        say(out.error || 'Please check the form and try again.', 'error');
+      } else {
+        throw new Error(out.error || `HTTP ${r.status}`);
+      }
+    } catch {
+      say('Couldn’t send from here, so your email app will open with the message filled in.', 'error');
+      setTimeout(() => mailtoFallback(data), 900);
+    } finally {
+      button.disabled = false;
+      setTimeout(() => { if (status.classList.contains('is-error')) return; if (!status.classList.contains('is-ok')) say(defaultNote); }, 8000);
+    }
   });
 }
 

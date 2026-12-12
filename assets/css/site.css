@@ -318,6 +318,10 @@ fieldset.field { border: 0; padding: 0; }
 .needs input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
 .form-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: .4rem; }
 .form-note { font-size: .8rem; color: var(--muted); max-width: 26em; }
+.form-note.is-ok { color: var(--sage, #A9C29C); }
+.form-note.is-error { color: #F0A08A; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form button[disabled] { opacity: .6; cursor: progress; }
 
 /* ---------- Footer ---------- */
 .site-footer { padding-block: 3rem 2.5rem; margin-top: var(--section); border-top: 1px solid var(--line); }
