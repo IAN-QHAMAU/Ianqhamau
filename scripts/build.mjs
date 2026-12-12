@@ -139,21 +139,21 @@ function home() {
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <h1 class="display reveal">Websites, systems and AI tools, <span class="hl">built in Nairobi.</span></h1>
-      <p class="lead reveal">I’m Ian Kamau, a developer and data scientist. I work with schools, organisations and small businesses, from the first conversation through launch and after.</p>
+      <h1 class="display reveal">I build websites and systems <span class="hl">that do real work.</span></h1>
+      <p class="lead reveal">A foundation that now takes M-Pesa donations. A business where bookings pay and confirm themselves. A livestock helper that answers in Sheng with no signal. I’m Ian, a developer and data scientist in Nairobi.</p>
       <div class="btn-row reveal">
         <a class="btn btn-accent" href="#contact">Start a project <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="#work">See my work</a>
+        <a class="btn btn-ghost" href="#work">See the work</a>
       </div>
       <div class="hero-proof reveal">
-        <span><strong>Two client sites</strong> in production</span><span class="sep" aria-hidden="true"></span>
-        <span><strong>Paystack</strong> and M-Pesa</span><span class="sep" aria-hidden="true"></span>
-        <span><strong>BSc Data Science</strong>, UoN</span>
+        <span><strong>2 client sites</strong> live since 2025</span><span class="sep" aria-hidden="true"></span>
+        <span><strong>M-Pesa and card</strong> payments</span><span class="sep" aria-hidden="true"></span>
+        <span><strong>Data Science</strong> at UoN</span>
       </div>
     </div>
     <div class="portrait reveal">
       <figure class="print cutout"><div class="print-img"><img src="assets/img/ian-portrait-cut.webp" alt="Portrait of Ian Kamau" width="1300" height="1529" fetchpriority="high" style="object-position:50% 18%"></div><figcaption class="print-cap"><span>Ian Kamau, Nairobi</span><span class="n" data-clock></span></figcaption></figure>
-      <a class="hello" href="#contact"><span class="hello-face">${AVATAR}</span><span class="hello-text"><strong>Habari, I\u2019m Ian.</strong><span>Got a project? Let\u2019s talk.</span></span></a>
+      <a class="hello" href="#contact"><span class="hello-face">${AVATAR}</span><span class="hello-text"><strong>Habari, I\u2019m Ian.</strong><span>Tell me what you\u2019re building.</span></span></a>
     </div>
   </div>
 </section>
