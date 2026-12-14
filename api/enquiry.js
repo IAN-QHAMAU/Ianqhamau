@@ -23,26 +23,26 @@ const waNumber = phone => {
 
 // Email-safe HTML: tables and inline styles, so it reads the same in Gmail, Outlook and phone mail apps
 function emailHtml({ name, org, email, phone, wa, message, needs, received, replyHref }) {
-  const ink = '#141826', muted = '#6B6F7B', line = '#E7E1D3', amber = '#F0B164', night = '#0F1322';
+  const ink = '#171214', muted = '#7A6F73', line = '#EAE4DE', wine = '#6D1A2F', night = '#0E0C0D';
   const font = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
   const label = t => `<div style="font:600 11px/1 ${font};letter-spacing:1.6px;text-transform:uppercase;color:${muted};margin:0 0 12px">${t}</div>`;
   const chips = needs.length
-    ? needs.map(n => `<span style="display:inline-block;margin:0 6px 8px 0;padding:8px 14px;border-radius:999px;background:#FCEBD3;border:1px solid #F3C98F;color:#5A3A0F;font:600 14px/1 ${font}">${esc(n)}</span>`).join('')
+    ? needs.map(n => `<span style="display:inline-block;margin:0 6px 8px 0;padding:8px 14px;border-radius:999px;background:#F6E9EC;border:1px solid #E3BCC5;color:${wine};font:600 14px/1 ${font}">${esc(n)}</span>`).join('')
     : `<span style="font:15px/1.4 ${font};color:${muted}">Not specified. Check their message below.</span>`;
-  const btn = (href, text, primary) => `<a href="${href}" style="display:inline-block;margin:0 8px 8px 0;padding:12px 18px;border-radius:999px;text-decoration:none;font:600 14px/1 ${font};${primary ? `background:${amber};color:#1A1308;` : `background:#fff;color:${ink};border:1px solid ${line};`}">${text}</a>`;
+  const btn = (href, text, primary) => `<a href="${href}" style="display:inline-block;margin:0 8px 8px 0;padding:12px 18px;border-radius:999px;text-decoration:none;font:600 14px/1 ${font};${primary ? `background:${wine};color:#fff;` : `background:#fff;color:${ink};border:1px solid ${line};`}">${text}</a>`;
   const contactRow = (k, v) => `<tr><td width="110" style="width:110px;padding:6px 16px 6px 0;font:13px/1.4 ${font};color:${muted};white-space:nowrap;vertical-align:top">${k}</td><td style="padding:6px 0;font:600 15px/1.4 ${font};color:${ink}">${v}</td></tr>`;
   const preheader = esc(message.replace(/\s+/g, ' ').slice(0, 110));
 
   return `<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head>
-<body style="margin:0;padding:0;background:#F4F1EA">
+<body style="margin:0;padding:0;background:#F6F3EE">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${preheader}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F4F1EA"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F6F3EE"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fff;border-radius:18px;overflow:hidden;border:1px solid ${line}">
   <tr><td style="background:${night};padding:22px 28px">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-      <td style="vertical-align:middle"><span style="display:inline-block;width:34px;height:34px;border-radius:50%;background:${amber};color:#1A1308;text-align:center;font:italic 700 17px/34px Georgia,serif;vertical-align:middle">ik</span>
-        <span style="font:600 17px/1 ${font};color:#F3ECDC;vertical-align:middle;margin-left:10px">New enquiry</span></td>
-      <td align="right" style="font:12px/1.3 ${font};color:#A9A493;vertical-align:middle">${esc(received)}</td>
+      <td style="vertical-align:middle"><span style="display:inline-block;width:34px;height:34px;border-radius:10px;background:${wine};color:#fff;text-align:center;font:italic 400 18px/34px Georgia,serif;vertical-align:middle">IK</span>
+        <span style="font:600 17px/1 ${font};color:#F4F0EB;vertical-align:middle;margin-left:10px">New enquiry</span></td>
+      <td align="right" style="font:12px/1.3 ${font};color:#A79CA0;vertical-align:middle">${esc(received)}</td>
     </tr></table>
   </td></tr>
   <tr><td style="padding:28px 28px 8px">
@@ -53,7 +53,7 @@ function emailHtml({ name, org, email, phone, wa, message, needs, received, repl
   </td></tr>
   <tr><td style="padding:0 28px 8px">
     ${label('In their words')}
-    <div style="border-left:4px solid ${amber};background:#FBF8F2;border-radius:0 12px 12px 0;padding:16px 18px;font:16px/1.6 ${font};color:${ink};white-space:pre-wrap;margin:0 0 24px">${esc(message)}</div>
+    <div style="border-left:4px solid ${wine};background:#FAF6F3;border-radius:0 12px 12px 0;padding:16px 18px;font:16px/1.6 ${font};color:${ink};white-space:pre-wrap;margin:0 0 24px">${esc(message)}</div>
   </td></tr>
   <tr><td style="padding:0 28px 12px">
     ${label('Get back to them')}

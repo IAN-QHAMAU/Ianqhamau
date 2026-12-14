@@ -24,45 +24,9 @@ export const profile = {
 
 export const projects = [
   {
-    id: 'mifugo-ai',
-    category: 'ai',
-    title: 'Mifugo AI',
-    year: '2026',
-    type: 'AI product',
-    role: 'Design, build, evaluation',
-    tagline: 'Livestock health triage in Swahili and Sheng that works with no internet.',
-    summary:
-      'A farmer describes a sick animal in Swahili or Sheng, or photographs the symptom, and gets a condition, an isolation instruction and a clear point at which to call a vet. Offline.',
-    stack: ['Python', 'Gemma 4', 'Computer vision', 'Streamlit', 'Ollama'],
-    cover: 'work/mifugo.webp',
-    tint: '#E6EBE2',
-    live: 'https://mifugo-ai.streamlit.app/',
-    code: 'https://github.com/IAN-QHAMAU/mifugo-ai',
-    outcomes: [
-      ['9', 'conditions across cattle, goats, sheep and poultry'],
-      ['0', 'internet needed after setup'],
-      ['100%', 'target recall on zoonotic danger cases'],
-    ],
-    problem:
-      'Livestock illness on smallholder farms often goes unnoticed until it is severe, and vets are far apart. Farmers describe what they see in everyday Swahili or Sheng, which most software cannot read. And for some diseases, like anthrax, a wrong "monitor at home" puts people in danger too.',
-    approach:
-      'I started from what a farmer actually has: a phone, their own words and a photo. The app reads a description written in mixed Swahili and Sheng, asks one follow-up question if something important is missing, and can draw a box around the photographed area (the lower eyelid, for example) to look closely at it.',
-    build:
-      'The rule I built around: the language model understands, Python decides. Gemma turns messy text and photos into structured facts. A Python rules engine owns every threshold, verdict and safety instruction, including FAMACHA anaemia scoring. The anthrax warning has two independent triggers, so it still fires even if the model fails completely.',
-    decisions: [
-      'Chose Gemma for its small size: it runs on a laptop or low-end machine with no connection.',
-      'The model is never allowed to write a safety instruction. Every warning is fixed text in the code, so it can be checked.',
-      'No drug names or doses anywhere. Medicine misuse in livestock is a real problem, so the app only gives actions: isolate, do not move, report, get help.',
-      'Measured it on escalation and zoonotic recall, not just accuracy. Naming the wrong disease but escalating is a safe failure. Naming the right one and saying "wait" is not.',
-    ],
-    figures: [
-      ['work/mifugo-2.webp', 'The diagnosis card: condition, Swahili name, confidence and isolation status.'],
-      ['work/mifugo-3.webp', 'After the diagnosis, a numbered action plan and who to contact.'],
-    ],
-  },
-  {
     id: 'roy-ndungu-foundation',
-    category: 'web',
+    category: 'client',
+    featured: true,
     title: "Roy Ndung'u Foundation",
     year: '2025',
     type: 'Client website',
@@ -95,7 +59,8 @@ export const projects = [
   },
   {
     id: 'bibos-crafts',
-    category: 'web',
+    category: 'client',
+    featured: true,
     title: 'Bibo’s Crafts',
     year: '2026',
     type: 'Client store',
@@ -131,40 +96,45 @@ export const projects = [
     ],
   },
   {
-    id: 'unitvault',
-    category: 'systems',
-    title: 'UnitVault',
+    id: 'finwise',
+    category: 'product',
+    featured: true,
+    title: 'FINWISE',
     year: '2026',
     type: 'Product',
     role: 'Design, build',
-    tagline: 'Past papers and notes for university students, organised by unit code.',
+    tagline: 'Personal finance for Kenya: see where your money goes, learn how it works and test a decision before you make it.',
     summary:
-      'Notes and past papers indexed by programme, year and unit code. Find your unit, preview the PDF in the browser and download it. Save what you need to your own vault.',
-    stack: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Row-level security'],
-    cover: 'work/unitvault.webp',
-    tint: '#E3E8EF',
-    live: 'https://unit-vault.vercel.app/',
-    code: 'https://github.com/IAN-QHAMAU/Unitvault',
+      'One app in four connected parts: My Money for transactions, budgets and goals, a Financial Academy with Kenyan examples, Intelligence that explains patterns in your own data, and a Playground of simulators.',
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Supabase', 'Tailwind CSS', 'PWA'],
+    cover: 'work/finwise.webp',
+    tint: '#E3ECEC',
+    live: 'https://finwise-application.vercel.app/',
+    code: null,
     outcomes: [
-      ['3 levels', 'programme → year → unit code'],
-      ['In-browser', 'PDF preview, no downloads needed to check'],
-      ['RLS', 'access rules enforced in the database'],
+      ['12', 'courses and 39 lessons with Kenyan examples'],
+      ['7', 'simulators, prefilled with your own figures'],
+      ['No bank login', 'M-Pesa SMS, CSV and statement imports instead'],
     ],
     problem:
-      'Course materials live in group chats. By exam week the PDF from Week 3 is gone ("File no longer exists"), and students end up asking five people for the same notes.',
+      'Most money apps are built for other markets. They expect a bank connection, ignore M-Pesa, SACCOs and T-bills, and show charts without saying what to do next. Many people were also never taught personal finance in the first place.',
     approach:
-      'I modelled it on how students actually look for things: by programme, then year, then unit code. Anyone can browse. A free account lets you save resources to a personal vault.',
+      'Four parts that feed each other. My Money holds the records. Intelligence reads them and explains what it sees, with the evidence. Each insight links to a lesson in the Academy and to a simulator in the Playground, prefilled with the user\u2019s own numbers. A mascot, Bundi, marks milestones and flags what needs attention without judging.',
     build:
-      'Next.js App Router and TypeScript on the front. Supabase provides login, the PostgreSQL database and file storage. An admin area lets materials be added without touching code.',
+      'Next.js App Router with React 19 and strict TypeScript. Supabase handles login and the PostgreSQL database, with row-level security on every personal table, checked in CI. M-Pesa messages and statement PDFs are read on the phone, so only the rows the user approves reach the server. It installs as an app, and lessons work offline.',
     decisions: [
-      'Chose Supabase over Firebase because programmes, units and resources are relational data.',
-      'Put access rules in the database with row-level security, not only in the app, so a bug in the UI cannot leak someone’s vault.',
+      'No bank logins. Money comes in from M-Pesa SMS, CSV files and statement PDFs, read in the browser. Other people\u2019s phone numbers are removed before anything is saved.',
+      'Insights are rules, not guesses: nine fixed checks, each showing the evidence behind it.',
+      'Smart categories learn from the user\u2019s own choices with a small model that runs in the browser, so no transaction data goes to an outside AI service.',
+      'Quiz answers are graded inside the database, so the answer key never reaches the phone.',
+      'Accessibility is tested automatically (WCAG 2.1 A and AA) on every main page, in light and dark mode, on desktop and on mobile.',
     ],
     figures: [],
   },
   {
     id: 'shee-digital',
-    category: 'systems',
+    category: 'client',
+    featured: true,
     title: 'Shee Digital',
     year: '2025',
     type: 'Client system',
@@ -196,7 +166,8 @@ export const projects = [
   },
   {
     id: 'the-14',
-    category: 'systems',
+    category: 'product',
+    featured: true,
     title: 'THE 14',
     year: '2026',
     type: 'Real-time app',
@@ -217,7 +188,7 @@ export const projects = [
     problem:
       'Quiz nights usually mean one shared screen and someone keeping score by hand. THE 14 puts the game on every player’s phone and lets one person run the room.',
     approach:
-      'Players join with a code, a name and an emoji. The Game Master picks a category and the number of questions, then moves everyone through each question, the reveal and the rankings.',
+      'Players join with the code and their first name, then style an avatar (seven looks, eight background colours). The Game Master picks a category and the number of questions, then moves everyone through each question, the reveal and the rankings.',
     build:
       'Next.js with Supabase for the database and live updates. Every stage of the game is decided on the server, so a player who drops out rejoins at the right point.',
     decisions: [
@@ -227,12 +198,46 @@ export const projects = [
       'Installs on a phone as an app and opens fullscreen.',
     ],
     figures: [
-      ['work/the14-master.webp', 'The Game Master view: create a game, share the code, run each question.'],
+      ['work/the14-master.webp', 'The Game Master screen: create a game and get a 5-letter code to share with up to 14 players.'],
     ],
   },
   {
+    id: 'unitvault',
+    category: 'product',
+    featured: true,
+    title: 'UnitVault',
+    year: '2026',
+    type: 'Product',
+    role: 'Design, build',
+    tagline: 'Past papers and notes for university students, organised by unit code.',
+    summary:
+      'Notes and past papers indexed by programme, year and unit code. Find your unit, preview the PDF in the browser and download it. Save what you need to your own vault.',
+    stack: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Row-level security'],
+    cover: 'work/unitvault.webp',
+    tint: '#E3E8EF',
+    live: 'https://unit-vault.vercel.app/',
+    code: 'https://github.com/IAN-QHAMAU/Unitvault',
+    outcomes: [
+      ['3 levels', 'programme → year → unit code'],
+      ['In-browser', 'PDF preview, no downloads needed to check'],
+      ['RLS', 'access rules enforced in the database'],
+    ],
+    problem:
+      'Course materials live in group chats. By exam week the PDF from Week 3 is gone ("File no longer exists"), and students end up asking five people for the same notes.',
+    approach:
+      'I modelled it on how students actually look for things: by programme, then year, then unit code. Anyone can browse. A free account lets you save resources to a personal vault.',
+    build:
+      'Next.js App Router and TypeScript on the front. Supabase provides login, the PostgreSQL database and file storage. An admin area lets materials be added without touching code.',
+    decisions: [
+      'Chose Supabase over Firebase because programmes, units and resources are relational data.',
+      'Put access rules in the database with row-level security, not only in the app, so a bug in the UI cannot leak someone’s vault.',
+    ],
+    figures: [],
+  },
+  {
     id: 'fliq',
-    category: 'web',
+    category: 'product',
+    featured: false,
     title: 'fliq',
     year: '2026',
     type: 'Installable web app',
@@ -262,6 +267,45 @@ export const projects = [
       'Registered as an app on Android so you can "Open with fliq" and share videos straight into it.',
     ],
     figures: [],
+  },
+  {
+    id: 'mifugo-ai',
+    category: 'ai',
+    featured: false,
+    hackathon: true,
+    title: 'Mifugo AI',
+    year: '2026',
+    type: 'Hackathon build',
+    role: 'Design, build, evaluation',
+    tagline: 'A hackathon build: livestock health triage in Swahili and Sheng that works with no internet.',
+    summary:
+      'A farmer describes a sick animal in Swahili or Sheng, or photographs the symptom, and gets a condition, an isolation instruction and a clear point at which to call a vet. Offline.',
+    stack: ['Python', 'Gemma 4', 'Computer vision', 'Streamlit', 'Ollama'],
+    cover: 'work/mifugo.webp',
+    tint: '#E6EBE2',
+    live: 'https://mifugo-ai.streamlit.app/',
+    code: 'https://github.com/IAN-QHAMAU/mifugo-ai',
+    outcomes: [
+      ['9', 'conditions across cattle, goats, sheep and poultry'],
+      ['0', 'internet needed after setup'],
+      ['100%', 'target recall on zoonotic danger cases'],
+    ],
+    problem:
+      'Livestock illness on smallholder farms often goes unnoticed until it is severe, and vets are far apart. Farmers describe what they see in everyday Swahili or Sheng, which most software cannot read. And for some diseases, like anthrax, a wrong "monitor at home" puts people in danger too.',
+    approach:
+      'I started from what a farmer actually has: a phone, their own words and a photo. The app reads a description written in mixed Swahili and Sheng, asks one follow-up question if something important is missing, and can draw a box around the photographed area (the lower eyelid, for example) to look closely at it.',
+    build:
+      'The rule I built around: the language model understands, Python decides. Gemma turns messy text and photos into structured facts. A Python rules engine owns every threshold, verdict and safety instruction, including FAMACHA anaemia scoring. The anthrax warning has two independent triggers, so it still fires even if the model fails completely.',
+    decisions: [
+      'Chose Gemma for its small size: it runs on a laptop or low-end machine with no connection.',
+      'The model is never allowed to write a safety instruction. Every warning is fixed text in the code, so it can be checked.',
+      'No drug names or doses anywhere. Medicine misuse in livestock is a real problem, so the app only gives actions: isolate, do not move, report, get help.',
+      'Measured it on escalation and zoonotic recall, not just accuracy. Naming the wrong disease but escalating is a safe failure. Naming the right one and saying "wait" is not.',
+    ],
+    figures: [
+      ['work/mifugo-2.webp', 'The diagnosis card: condition, Swahili name, confidence and isolation status.'],
+      ['work/mifugo-3.webp', 'After the diagnosis, a numbered action plan and who to contact.'],
+    ],
   },
 ];
 
@@ -397,7 +441,7 @@ export const services = [
     title: 'UI/UX design',
     text: 'Screens people understand on the first try. I map how your users actually move, then design the flows and interfaces in Figma before anything is built.',
     items: ['User flows and wireframes', 'Interface design in Figma', 'Clickable prototypes to test early', 'Design handed over ready to build'],
-    proof: [['UnitVault', 'work/unitvault.html'], ['FLIQ', 'work/fliq.html']],
+    proof: [['FINWISE', 'work/finwise.html'], ['UnitVault', 'work/unitvault.html']],
   },
   {
     title: 'Websites',
@@ -409,13 +453,13 @@ export const services = [
     title: 'Systems and tools',
     text: 'Booking, records and admin tools that take over work currently done on paper, in spreadsheets or over WhatsApp.',
     items: ['Logins and roles for staff', 'Databases with access rules', 'Automatic emails and confirmations', 'Admin panels your team can use'],
-    proof: [['UnitVault', 'work/unitvault.html'], ['THE 14', 'work/the-14.html']],
+    proof: [['FINWISE', 'work/finwise.html'], ['THE 14', 'work/the-14.html']],
   },
   {
     title: 'Data and AI',
     text: 'Analysis of the data you already have, and AI features with clear rules about what they may and may not decide.',
     items: ['Reports that end in a recommendation', 'Dashboards', 'Language and image models', 'Testing how a model fails'],
-    proof: [['Mifugo AI', 'work/mifugo-ai.html'], ['Analyses', 'index.html#data']],
+    proof: [['Data analyses', 'index.html#more'], ['Mifugo AI (hackathon)', 'work/mifugo-ai.html']],
   },
 ];
 

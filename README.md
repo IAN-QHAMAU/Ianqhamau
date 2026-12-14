@@ -1,6 +1,6 @@
 # Ian Kamau, portfolio
 
-Developer & data scientist in Nairobi. Websites, systems and AI tools.
+Designer, developer & data scientist in Nairobi. Websites, systems and AI tools.
 
 **Live:** https://ianqhamau.vercel.app
 
@@ -13,7 +13,8 @@ A plain static site, no framework and no runtime dependencies.
 | `data/site.mjs` | Every word, project, link and FAQ on the site. Edit this. |
 | `scripts/build.mjs` | Turns the data into `index.html`, `work/*.html` and `404.html`. |
 | `assets/css/site.css` | The whole design system (tokens, layout, components). |
-| `assets/js/site.js` | Menu, work filter, enquiry form, Nairobi clock, reveal on scroll. |
+| `assets/js/site.js` | Intro, header tone, cursor, menu, enquiry form, Nairobi clock, reveal on scroll. |
+| `src/signature.json` | The signature and IK monogram as SVG paths (made by `scripts/make-signature.mjs`). |
 | `assets/img/` | Optimised WebP images. |
 
 ## Editing
@@ -28,7 +29,14 @@ The generated HTML is committed, so Vercel or GitHub Pages serve it as is. No bu
 
 ## Adding a project
 
-Add an object to `projects` in `data/site.mjs` (copy an existing one), put a screenshot in `assets/img/work/`, run `npm run pages`. A new case study page appears at `work/<id>.html`, and its card shows up on the home page and in the filter.
+Add an object to `projects` in `data/site.mjs` (copy an existing one), put a screenshot in `assets/img/work/`, run `npm run pages`. A new case study page appears at `work/<id>.html`, Set `featured: true` to show it as a card under Selected work; leave it `false` and it is listed under More builds instead.
+
+## Look and feel
+
+- **Colours:** ink `#0E0C0D`, porcelain white `#F6F3EE` and burgundy `#6D1A2F`, with a light blush `#E8C2CA` for small accents on dark. Sections alternate dark and light bands (`tone-dark`, `tone-light`); the contact section is burgundy (`tone-wine`). Components read the band's colours, so they fit wherever they sit.
+- **Glass:** only where something sits on top of something else: the header, labels on screenshots, cards over colour, the cursor.
+- **Intro (first visit per tab):** the name is signed in burgundy on white paper, the I and K pull together into the monogram, it becomes the logo and flies to the header. A tap, key or scroll skips it; it is off with reduced motion.
+- **Signature:** set in Hurricane (SIL Open Font License), stored as paths, so no extra font loads. The footer signs itself when it scrolls into view.
 
 ## Enquiry form (Resend)
 

@@ -60,11 +60,21 @@ const SFX = (() => {
   return { play };
 })();
 
-/* Header border on scroll */
+/* Header: glass once you scroll, and it takes the tone (dark, light, burgundy) of the band beneath it */
 const header = document.querySelector('.site-header');
-const onScroll = () => header && header.classList.toggle('is-scrolled', window.scrollY > 8);
-onScroll();
-window.addEventListener('scroll', onScroll, { passive: true });
+const bands = [...document.querySelectorAll('[data-tone]')].filter(el => !el.closest('.site-header') && el.classList.contains('band'));
+let headTick = false;
+const paintHeader = () => {
+  headTick = false;
+  if (!header) return;
+  header.classList.toggle('is-scrolled', window.scrollY > 8);
+  const y = 42;
+  const band = bands.find(el => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
+  if (band) header.dataset.tone = band.dataset.tone;
+};
+paintHeader();
+window.addEventListener('scroll', () => { if (!headTick) { headTick = true; requestAnimationFrame(paintHeader); } }, { passive: true });
+addEventListener('resize', paintHeader);
 
 /* Mobile menu */
 const menuBtn = document.querySelector('.menu-btn');
@@ -89,31 +99,58 @@ if ('IntersectionObserver' in window) {
   reveals.forEach(el => el.classList.add('in'));
 }
 
-/* Logo intro, then the hero settles in once its assets are ready */
+/* Intro: the signature writes itself, I and K pull together into the monogram, it becomes the logo
+   and flies to its place in the header while the paper lifts off the hero. A tap or key skips it. */
 const root = document.documentElement;
 const heroIn = () => document.querySelectorAll('.hero .reveal').forEach(el => el.classList.add('in'));
 if (root.classList.contains('is-intro')) {
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const loaded = new Promise(r => document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true }));
   const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
-  Promise.race([Promise.all([loaded, fonts, wait(1600)]), wait(4000)]).then(() => {
+  const logo = document.querySelector('.intro-logo');
+  const mark = document.querySelector('.site-header .brand-mark');
+  let skipped = false, done = false;
+  const finish = () => {
+    if (done) return; done = true;
+    root.classList.remove('is-intro', 'is-mono', 'is-logo', 'is-intro-out');
+    try { sessionStorage.setItem('ik-intro', '1'); } catch (e) {}
+    removeEventListener('pointerdown', skip, true); removeEventListener('keydown', skip, true); removeEventListener('wheel', skip, true);
+  };
+  const fly = () => {
     root.classList.add('is-intro-out');
-    setTimeout(heroIn, 250);
-    setTimeout(() => { root.classList.remove('is-intro', 'is-intro-out'); try { sessionStorage.setItem('ik-intro', '1'); } catch (e) {} }, 900);
+    setTimeout(heroIn, 280);
+    if (logo && mark && logo.animate) {
+      const a = logo.getBoundingClientRect(), b = mark.getBoundingClientRect();
+      const dx = (b.left + b.width / 2) - (a.left + a.width / 2), dy = (b.top + b.height / 2) - (a.top + a.height / 2);
+      logo.animate([{ transform: 'none' }, { transform: `translate(${dx}px, ${dy}px) scale(${b.width / a.width})` }], { duration: 820, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' })
+        .finished.then(finish, finish);
+    } else setTimeout(finish, 820);
+    setTimeout(finish, 1400);
+  };
+  const skip = () => { if (skipped || done) return; skipped = true; root.classList.add('is-mono', 'is-logo'); fly(); };
+  addEventListener('pointerdown', skip, true); addEventListener('keydown', skip, true); addEventListener('wheel', skip, { capture: true, passive: true });
+  // Signing takes about 1.9s; then hold a beat, so the name registers before it changes
+  Promise.all([wait(2150), Promise.race([Promise.all([loaded, fonts]), wait(3500)])]).then(async () => {
+    if (skipped) return;
+    root.classList.add('is-mono');
+    await wait(720); if (skipped) return;
+    root.classList.add('is-logo');
+    SFX.play('toggle-on', 0.25);
+    await wait(620); if (skipped) return;
+    fly();
   });
 } else {
   const img = document.querySelector('.hero .portrait img');
   Promise.race([img && img.decode ? img.decode().catch(() => {}) : Promise.resolve(), new Promise(r => setTimeout(r, 700))]).then(() => requestAnimationFrame(heroIn));
 }
 
-/* Work filter */
-const chips = document.querySelectorAll('[data-filter]');
-const cards = document.querySelectorAll('[data-category]');
-chips.forEach(chip => chip.addEventListener('click', () => {
-  const f = chip.dataset.filter;
-  chips.forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
-  cards.forEach(card => { card.hidden = f !== 'all' && card.dataset.category !== f; });
-}));
+/* The footer signs itself when it comes into view */
+const footSig = document.querySelector('.sig-footer');
+if (footSig && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  footSig.classList.add('armed');
+  const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { footSig.classList.add('write'); io.disconnect(); } }, { threshold: 0.6 });
+  io.observe(footSig);
+}
 
 /* Local time in Nairobi */
 const clocks = document.querySelectorAll('[data-clock]');
@@ -196,49 +233,70 @@ if (tocLinks.length && 'IntersectionObserver' in window) {
   map.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
 }
 
-/* Plot cursor: a data point with a crosshair ring and a live x/y readout, like hovering a chart.
-   Widens on links, labels project cards, says "grab" over things that can be thrown. */
+/* Cursor: a dot and a glass lens that trails it. The lens grows over links, turns into a labelled pill
+   over projects and things you can grab, and hides over text fields. Its colours follow the band underneath. */
 const cursor = document.querySelector('.cursor');
 const fine = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
 if (cursor && fine.matches) {
   document.documentElement.classList.add('has-cursor');
   const dot = cursor.querySelector('.cur-dot');
-  const ring = cursor.querySelector('.cur-ring');
-  const tag = cursor.querySelector('.cur-tag');
-  let x = -100, y = -100, rx = x, ry = y, tx = x, ty = y, running = false, mode = '';
-  const pad = n => String(Math.round(n)).padStart(4, '0');
-  const readout = () => { if (!mode) tag.textContent = `x ${pad(x)}  y ${pad(y + scrollY)}`; };
+  const lens = cursor.querySelector('.cur-lens');
+  const label = cursor.querySelector('.cur-label');
+  let x = -100, y = -100, lx = x, ly = y, running = false;
   const tick = () => {
-    rx += (x - rx) * 0.2; ry += (y - ry) * 0.2;
-    tx += (x - tx) * 0.12; ty += (y - ty) * 0.12;
+    lx += (x - lx) * 0.2; ly += (y - ly) * 0.2;
     dot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-    ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-    tag.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
-    if (Math.abs(x - rx) + Math.abs(y - ry) + Math.abs(x - tx) + Math.abs(y - ty) > 0.4) requestAnimationFrame(tick); else running = false;
+    lens.style.transform = `translate3d(${lx}px, ${ly}px, 0)`;
+    if (Math.abs(x - lx) + Math.abs(y - ly) > 0.3) requestAnimationFrame(tick); else running = false;
   };
   const go = () => { if (!running) { running = true; requestAnimationFrame(tick); } };
   addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;
     x = e.clientX; y = e.clientY;
-    if (cursor.classList.contains('is-hidden')) { rx = tx = x; ry = ty = y; cursor.classList.remove('is-hidden'); }
-    readout(); go();
+    if (cursor.classList.contains('is-hidden')) { lx = x; ly = y; cursor.classList.remove('is-hidden'); }
+    go();
   }, { passive: true });
-  addEventListener('scroll', readout, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => cursor.classList.add('is-hidden'));
   addEventListener('pointerdown', () => cursor.classList.add('is-down'));
   addEventListener('pointerup', () => cursor.classList.remove('is-down'));
+  const setLabel = text => {
+    label.textContent = text;
+    cursor.style.setProperty('--pill', `${Math.max(96, text.length * 7.6 + 40)}px`);
+  };
   document.addEventListener('pointerover', e => {
     const t = e.target;
+    const toneEl = t.closest('.site-header') || t.closest('[data-tone]');
+    cursor.dataset.tone = toneEl ? toneEl.dataset.tone : 'dark';
     const view = t.closest('[data-cursor]');
     const grab = t.closest('[data-grab]');
     const text = t.closest('input, textarea, select');
     const link = t.closest('a, button, summary, label, [role="button"]');
-    mode = text ? 'text' : grab ? 'grab' : view ? 'view' : link ? 'link' : '';
+    const mode = text ? 'text' : grab ? 'grab' : view ? 'view' : link ? 'link' : '';
     cursor.dataset.mode = mode;
-    if (mode === 'view') tag.textContent = `${view.dataset.cursor} →`;
-    else if (mode === 'grab') tag.textContent = grab.dataset.grab || 'Grab';
-    else if (mode === 'link') tag.textContent = link.target === '_blank' ? 'Open ↗' : '';
-    else readout();
+    if (mode === 'view') setLabel(view.dataset.cursor + ' →');
+    else if (mode === 'grab') setLabel(grab.dataset.grab || 'Grab');
+  });
+}
+
+/* More builds: a small preview of the project follows the pointer along the list */
+const preview = document.querySelector('.ix-preview');
+if (preview && fine.matches) {
+  const pimg = preview.querySelector('img');
+  let px = 0, py = 0, qx = 0, qy = 0, live = false, raf = 0;
+  const step = () => {
+    qx += (px - qx) * 0.16; qy += (py - qy) * 0.16;
+    preview.style.transform = `translate3d(${qx + 28}px, ${qy - 90}px, 0)`;
+    raf = live || Math.abs(px - qx) + Math.abs(py - qy) > 0.5 ? requestAnimationFrame(step) : 0;
+  };
+  document.querySelectorAll('.ix-row[data-preview]').forEach(row => {
+    row.addEventListener('pointerenter', e => {
+      if (pimg.getAttribute('src') !== row.dataset.preview) pimg.src = row.dataset.preview;
+      px = e.clientX; py = e.clientY;
+      if (!preview.classList.contains('is-on')) { qx = px; qy = py; }
+      preview.classList.add('is-on'); live = true; if (!raf) raf = requestAnimationFrame(step);
+    });
+    row.addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; });
+    row.addEventListener('pointerleave', () => { preview.classList.remove('is-on'); live = false; });
   });
 }
 
@@ -302,6 +360,12 @@ if (toybox) {
   const drop = async () => {
     toybox.classList.add('is-loading');
     try { M = await loadLib(); } catch (e) { toybox.classList.remove('is-loading'); return; }
+    // A short wind-up (the chips lift) before they fall
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      toybox.classList.add('is-windup');
+      await new Promise(r => setTimeout(r, 170));
+      toybox.classList.remove('is-windup');
+    }
     const { Engine, Bodies, Composite, Body, Events } = M;
     const box = toybox.getBoundingClientRect();
     const start = toyEls.map(el => { const r = el.getBoundingClientRect(); return { el, x: r.left - box.left + r.width / 2, y: r.top - box.top + r.height / 2, w: r.width, h: r.height }; });
