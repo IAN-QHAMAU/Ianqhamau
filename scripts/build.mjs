@@ -322,16 +322,16 @@ function home() {
     <div class="about">
       <div class="about-visual reveal">
         <div class="illus"><img src="assets/img/illus/desk.svg" alt="Illustration of Ian working at a desk by a window, Nairobi skyline at dusk outside" loading="lazy" width="1000" height="1250"></div>
-        ${print('ian-speaking.webp', 'Ian speaking in a lecture hall', 'Speaking, lecture hall', '02', 'about-feature', '50% 22%')}
       </div>
       <div class="about-copy">
-        <p class="eyebrow" style="margin-bottom:1.5rem">About</p>
+        <p class="eyebrow" style="margin-bottom:1.1rem">About</p>
         <p class="about-text reveal">${esc(aboutText)}</p>
         <dl class="creds reveal">
           ${credentials.map(([k, v]) => `<div class="cred"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('\n          ')}
         </dl>
         <div class="about-prints reveal">
           ${print('ian-campus.webp', 'Ian on campus at the University of Nairobi', 'On campus, UoN', '01', '', '45% 30%')}
+          ${print('ian-speaking.webp', 'Ian speaking in a lecture hall', 'Speaking, lecture hall', '02', '', '50% 22%')}
           ${print('quantumke.webp', 'Ian at a QuantumKE event in Nairobi', 'QuantumKE', '03', '', '62% 40%')}
         </div>
       </div>

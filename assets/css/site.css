@@ -659,3 +659,49 @@ html.is-intro .site-header { transition: none; }
   html.is-intro { overflow: auto; }
   .sig .pen, .sig.armed .pen { stroke-dashoffset: 0; }
 }
+
+/* ---------- Fit to one screen on laptops and desktops ---------- */
+@media (min-width: 980px) {
+  /* Hero: everything visible without scrolling, sized by the screen's height as well as its width */
+  .hero { min-height: 100svh; display: flex; align-items: center; padding-block: 84px clamp(1.25rem, 3.5vh, 2.5rem); }
+  .hero > .wrap { width: 100%; }
+  .hero-grid { gap: clamp(2rem, 4vw, 4rem); }
+  .hero .display { font-size: clamp(2.4rem, min(5.4vw, 8.4vh), 5.1rem); margin-bottom: clamp(.8rem, 2.4vh, 1.6rem); }
+  .hero-eyebrow { margin-bottom: clamp(.7rem, 2.4vh, 1.6rem); }
+  .hero .lead { font-size: clamp(1.1rem, min(1.7vw, 2.9vh), 1.5rem); margin-bottom: clamp(1rem, 3.2vh, 2.2rem); }
+  .hero-proof { margin-top: clamp(1rem, 3.4vh, 2.4rem); }
+  .portrait { width: min(100%, calc(min(68svh, 600px) * .8)); }
+  .hero .btn { height: clamp(42px, 6.4vh, 48px); }
+
+  /* About: a calmer reading size, the picture beside it, three small prints underneath */
+  .about { grid-template-columns: 4fr 8fr; gap: clamp(2rem, 4vw, 3.5rem); align-items: center; }
+  .about-visual .illus { aspect-ratio: auto; height: min(78svh, 640px); }
+}
+.about-text { font-size: clamp(1.08rem, 1.45vw, 1.3rem); line-height: 1.55; max-width: 34em; }
+.creds { margin-top: 1.4rem; }
+@media (min-width: 640px) { .creds { grid-template-columns: 1fr 1fr; column-gap: 2rem; } .cred { grid-template-columns: 1fr !important; } }
+.cred { padding-block: .7rem; }
+.cred dt { font-size: .88rem; }
+.cred dd { font-size: .84rem; }
+.about-prints { grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.6rem; }
+.about-prints .print-img { aspect-ratio: 1 / 1; }
+.about-prints .print-cap { font-size: .8rem; padding-inline: 8%; margin-top: -1.2rem; }
+@media (min-width: 980px) { .about-prints { max-height: 24vh; } .about-prints .print-img { aspect-ratio: auto; height: min(19vh, 170px); } }
+@media (max-width: 979px) { .about-visual .illus { aspect-ratio: 16 / 10; } }
+.cred { gap: .2rem; }
+@media (min-width: 980px) {
+  #about { padding-block: clamp(4rem, 9vh, 7rem); }
+  .about-prints .print-img { height: min(15vh, 150px); }
+  .about-visual .illus { height: min(70svh, 600px); }
+}
+.cred { align-content: start; }
+@media (min-width: 980px) {
+  #about { padding-block: clamp(1.25rem, 3vh, 2.5rem) clamp(3rem, 8vh, 6rem); }
+  .about-text { font-size: clamp(1rem, min(1.4vw, 2.7vh), 1.3rem); }
+  .creds { margin-top: clamp(.8rem, 2vh, 1.4rem); }
+  .cred { padding-block: clamp(.45rem, 1.1vh, .7rem); }
+  .about-prints { margin-top: clamp(.9rem, 2.2vh, 1.6rem); max-height: none; }
+  .about-prints .print-img { height: min(14vh, 150px); }
+  .about-prints .print-cap { margin-top: -1rem; }
+  .about-visual .illus { height: min(64svh, 600px); }
+}
