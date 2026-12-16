@@ -243,7 +243,7 @@ function home() {
       </div>
     </div>
     <div class="portrait reveal" style="--d:160ms">
-      <div class="portrait-frame"><img src="assets/img/ian-portrait.webp" alt="Portrait of Ian Kamau" width="1300" height="1529" fetchpriority="high"></div>
+      <div class="portrait-frame"><img src="assets/img/ian-hero.webp" alt="Ian Kamau adjusting his glasses" width="691" height="864" fetchpriority="high"></div>
       <div class="portrait-card glass"><span class="pc-name">Ian Kamau</span><span class="pc-meta">Nairobi · <span data-clock></span></span></div>
       <a class="hello glass" href="#contact"><span class="hello-face">${AVATAR}</span><span class="hello-text"><strong>Habari, I’m Ian.</strong><span>Tell me what you’re building.</span></span></a>
     </div>
@@ -331,8 +331,8 @@ function home() {
         </dl>
         <div class="about-prints reveal">
           ${print('ian-campus.webp', 'Ian on campus at the University of Nairobi', 'On campus, UoN', '01', '', '45% 30%')}
-          ${print('ian-speaking.webp', 'Ian speaking in a lecture hall', 'Speaking, lecture hall', '02', '', '50% 22%')}
-          ${print('quantumke.webp', 'Ian at a QuantumKE event in Nairobi', 'QuantumKE', '03', '', '62% 40%')}
+          ${print('ian-speaking.webp', 'Ian speaking', '', '02', '', '50% 22%')}
+          ${print('ian-window.webp', 'Ian sitting with his arms crossed', '', '03', '', '62% 30%')}
         </div>
       </div>
     </div>
@@ -419,7 +419,7 @@ function home() {
           <a href="${profile.github}" ${ext}><span class="k">GitHub</span><span>IAN-QHAMAU ↗</span></a>
           <span><span class="k">Nairobi time</span><span data-clock></span></span>
         </div>
-        ${print('ian-portrait.webp', 'Portrait of Ian Kamau', 'Talk soon', 'IK', 'contact-print', '50% 20%')}
+        ${print('ian-thumbs.webp', 'Ian giving two thumbs up', 'Talk soon', 'IK', 'contact-print', '50% 30%')}
       </div>
       <form class="form glass" id="enquiry" data-to="${profile.email}">
         <div class="form-row">
@@ -658,7 +658,7 @@ out('offline.html', offline());
 out('favicon.svg', mono({ cls: 'mono', xmlns: true }) + '\n');
 out('manifest.webmanifest', JSON.stringify(manifest, null, 2) + '\n');
 {
-  const precache = ['/', '/offline', `/assets/css/site.css?v=${VER}`, `/assets/js/site.js?v=${VER}`, '/favicon.svg', '/assets/img/ian-portrait.webp', '/assets/img/icons/icon-192.png'];
+  const precache = ['/', '/offline', `/assets/css/site.css?v=${VER}`, `/assets/js/site.js?v=${VER}`, '/favicon.svg', '/assets/img/ian-hero.webp', '/assets/img/icons/icon-192.png'];
   const swVersion = createHash('sha1').update(VER).update(readFileSync(join(ROOT, 'index.html'))).digest('hex').slice(0, 10);
   out('sw.js', serviceWorker(swVersion, precache));
 }
