@@ -243,7 +243,7 @@ function home() {
       </div>
     </div>
     <div class="portrait reveal" style="--d:160ms">
-      <div class="portrait-frame"><img src="assets/img/ian-hero.webp" alt="Ian Kamau adjusting his glasses" width="691" height="864" fetchpriority="high"></div>
+      <div class="portrait-frame"><img src="assets/img/ian-hero.webp" alt="Ian Kamau pushing up his glasses" width="691" height="864" fetchpriority="high"></div>
       <div class="portrait-card glass"><span class="pc-name">Ian Kamau</span><span class="pc-meta">Nairobi · <span data-clock></span></span></div>
       <a class="hello glass" href="#contact"><span class="hello-face">${AVATAR}</span><span class="hello-text"><strong>Habari, I’m Ian.</strong><span>Tell me what you’re building.</span></span></a>
     </div>
@@ -332,7 +332,7 @@ function home() {
         <div class="about-prints reveal">
           ${print('ian-campus.webp', 'Ian on campus at the University of Nairobi', 'On campus, UoN', '01', '', '45% 30%')}
           ${print('ian-speaking.webp', 'Ian speaking', '', '02', '', '50% 22%')}
-          ${print('ian-window.webp', 'Ian sitting with his arms crossed', '', '03', '', '62% 30%')}
+          ${print('ian-window.webp', 'Ian sitting with his arms crossed', '', '03', '', '62% 0%')}
         </div>
       </div>
     </div>
@@ -346,7 +346,6 @@ function home() {
         <p class="eyebrow">Also built</p>
         <h2 class="h2 reveal">More builds</h2>
       </div>
-      <p class="body reveal">Products in progress, a hackathon entry, data analyses that start with a question, and smaller builds where I try out ideas.</p>
     </div>
     <div class="ix">
     ${moreBuilds()}
