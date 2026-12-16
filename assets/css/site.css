@@ -705,3 +705,5 @@ html.is-intro .site-header { transition: none; }
   .about-prints .print-cap { margin-top: -1rem; }
   .about-visual .illus { height: min(64svh, 600px); }
 }
+/* Hello bubble sits low on the photo, above the name card, as on mobile */
+@media (min-width: 980px) { .hello { top: auto; bottom: 6.2rem; } }
