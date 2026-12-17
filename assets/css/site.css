@@ -705,3 +705,4 @@ html.is-intro .site-header { transition: none; }
   .about-prints .print-cap { margin-top: -1rem; }
   .about-visual .illus { height: min(64svh, 600px); }
 }
+.hello-face img { width: 100%; height: 100%; object-fit: cover; display: block; }

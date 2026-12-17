@@ -247,7 +247,7 @@ function home() {
     <div class="portrait reveal" style="--d:160ms">
       <div class="portrait-frame"><img src="assets/img/ian-hero.webp" alt="Ian Kamau pushing up his glasses" width="691" height="864" fetchpriority="high"></div>
       <div class="portrait-card glass"><span class="pc-name">Ian Kamau</span><span class="pc-meta">Nairobi · <span data-clock></span></span></div>
-      <a class="hello glass" href="#contact"><span class="hello-face">${AVATAR}</span><span class="hello-text"><strong>Habari, I’m Ian.</strong><span>Tell me what you’re building.</span></span></a>
+      <a class="hello glass" href="#contact"><span class="hello-face"><img src="assets/img/ian-cartoon.webp" alt="" width="240" height="240" decoding="async"></span><span class="hello-text"><strong>Habari, I’m Ian.</strong><span>Tell me what you’re building.</span></span></a>
     </div>
   </div>
 </section>
