@@ -145,7 +145,7 @@ export const projects = [
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'Supabase', 'Tailwind CSS', 'CodeMirror', 'PWA'],
     cover: 'work/codetrail.webp',
     tint: '#E4EFE8',
-    live: null,
+    live: 'https://codetrail-application.vercel.app/',
     code: 'https://github.com/IAN-QHAMAU/CodeTrail',
     outcomes: [
       ['6', 'stages, from a first HTML tag to a deployed full-stack app'],
