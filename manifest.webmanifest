@@ -10,25 +10,25 @@
   "theme_color": "#0E0C0D",
   "icons": [
     {
-      "src": "/assets/img/icons/icon-192.png",
+      "src": "/assets/img/icons/icon-192.png?v=9ef18f3f",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/assets/img/icons/icon-512.png",
+      "src": "/assets/img/icons/icon-512.png?v=1ecdddd6",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/assets/img/icons/maskable-192.png",
+      "src": "/assets/img/icons/maskable-192.png?v=2032f7c1",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/assets/img/icons/maskable-512.png",
+      "src": "/assets/img/icons/maskable-512.png?v=281c7db1",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -40,7 +40,7 @@
       "url": "/#contact",
       "icons": [
         {
-          "src": "/assets/img/icons/icon-192.png",
+          "src": "/assets/img/icons/icon-192.png?v=9ef18f3f",
           "sizes": "192x192"
         }
       ]
@@ -50,7 +50,7 @@
       "url": "/#work",
       "icons": [
         {
-          "src": "/assets/img/icons/icon-192.png",
+          "src": "/assets/img/icons/icon-192.png?v=9ef18f3f",
           "sizes": "192x192"
         }
       ]

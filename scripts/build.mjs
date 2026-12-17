@@ -3,7 +3,7 @@
  * Run: npm run pages   (no dependencies, plain Node 18+)
  * Output is committed, so the site deploys as static files with no build step.
  */
-import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -650,7 +650,22 @@ self.addEventListener('fetch', e => {
 
 /* ------------------------------------------------------------ write */
 
-const out = (rel, html) => { const f = join(ROOT, rel); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, html); console.log('wrote', rel); };
+// Images keep their filenames when replaced, so each reference carries a hash of the file's bytes:
+// a changed photo gets a new URL and browsers and the service worker fetch it fresh.
+const imgHash = new Map();
+const stampImages = text => text.replace(/assets\/img\/[\w./-]+?\.(?:webp|png|jpe?g|svg|gif)(?![\w?])/g, m => {
+  if (!imgHash.has(m)) {
+    const f = join(ROOT, m);
+    imgHash.set(m, existsSync(f) ? createHash('sha1').update(readFileSync(f)).digest('hex').slice(0, 8) : null);
+  }
+  const h = imgHash.get(m);
+  return h ? `${m}?v=${h}` : m;
+});
+const out = (rel, html) => {
+  const f = join(ROOT, rel); mkdirSync(dirname(f), { recursive: true });
+  writeFileSync(f, /\.(html|js|webmanifest)$/.test(rel) ? stampImages(html) : html);
+  console.log('wrote', rel);
+};
 out('index.html', home());
 projects.forEach((p, i) => out(`work/${p.id}.html`, caseStudy(p, i)));
 out('404.html', notFound());
