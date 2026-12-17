@@ -132,6 +132,45 @@ export const projects = [
     figures: [],
   },
   {
+    id: 'codetrail',
+    category: 'product',
+    featured: true,
+    title: 'CodeTrail',
+    year: '2026',
+    type: 'Product',
+    role: 'Design, build',
+    tagline: 'A six-month trail from a first HTML tag to a deployed full-stack app, with practice in explaining your work along the way.',
+    summary:
+      'A mobile-first learning app in three connected parts: the Code Trail for lessons, exercises and real projects, a Communication Lab for writing, speaking and interviews, and Tech Pulse, a curated and sourced guide to what is happening in technology.',
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Supabase', 'Tailwind CSS', 'CodeMirror', 'PWA'],
+    cover: 'work/codetrail.webp',
+    tint: '#E4EFE8',
+    live: null,
+    code: 'https://github.com/IAN-QHAMAU/CodeTrail',
+    outcomes: [
+      ['6', 'stages, from a first HTML tag to a deployed full-stack app'],
+      ['16', 'projects, each with milestones, hints and a checklist'],
+      ['17', 'Communication Lab activities across 6 tracks'],
+    ],
+    problem:
+      'Most beginner courses teach syntax and stop there. People finish tutorials but cannot plan an app of their own, cannot explain what they built, and have no picture of the industry they want to join. Video courses also make it easy to watch without ever practising.',
+    approach:
+      'Three abilities in one product. The Code Trail is the spine: a small lesson, practice straight away in a real code editor, then a project at the end of each stage. Communication Lab and Tech Pulse have their own pages but share one account and one progress system, and they appear inside the trail only when the moment fits, such as explaining a project right after building it. Five companions (Sprout, Pixel, Byte, Echo and Flux) each have one job and show up only where they help.',
+    build:
+      'Next.js App Router with React 19 and TypeScript. Supabase handles sign-in and the PostgreSQL database, with row-level security on all 31 tables. The whole curriculum lives in the database and is managed from an admin area, so lessons change without a redeploy. The playground uses CodeMirror. It installs as an app, and lessons the learner has opened work offline.',
+    decisions: [
+      'Exercise answers sit in a table only admins can read, and a database function checks each attempt, so the answer key never reaches the browser.',
+      'XP is awarded only by database functions, so learners cannot edit their own progress.',
+      'No guilt streaks. Learners choose 3, 4 or 5 active days a week, and missing a day never resets their progress. A day counts only when real learning happens, not when the app is opened.',
+      'Communication feedback is honest about what it is: transparent checks plus a self-review. It does not claim to judge voice or accent, and there is no fake AI feedback.',
+      'Tech Pulse publishes sourced explanations only: no made-up news and no endless feed.',
+    ],
+    figures: [
+      ['work/codetrail-trail.webp', 'The six-month trail: one stage a month, each ending in projects the learner builds.'],
+      ['work/codetrail-companions.webp', 'Five companions, each with one job. They appear where they help and stay out of the way otherwise.'],
+    ],
+  },
+  {
     id: 'shee-digital',
     category: 'client',
     featured: true,

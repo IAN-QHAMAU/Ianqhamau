@@ -175,7 +175,9 @@ function media(p, r, { badge = true } = {}) {
 }
 
 function workCard(p, i, list) {
-  const wide = i === 0 || i === list.length - 1;
+  // First and last span the row; with an odd number in between, the middle one does too, so no card sits alone
+  const mid = (list.length - 2) % 2 === 1 ? Math.floor((list.length - 1) / 2) : -1;
+  const wide = i === 0 || i === list.length - 1 || i === mid;
   return `<a class="work-card reveal${wide ? ' is-wide' : ''}" href="work/${p.id}.html" data-cursor="View case study">
   ${media(p, '')}
   <div class="work-body">
