@@ -373,7 +373,7 @@ export const lab = [
     year: '2026',
     summary:
       'Tic-tac-toe taken seriously. Four computer levels, the hardest of which cannot lose. Or share a five-letter room code and play a friend anywhere. Every game is saved with stats, badges and replays.',
-    facts: ['77 automated tests, including proof that Impossible never loses', '3×3, 4×4 and 5×5 boards', 'Online rooms with chat'],
+    facts: ['54 automated tests, including proof that Impossible never loses', '3×3, 4×4 and 5×5 boards', 'Online rooms with chat'],
     tags: ['Python', 'Streamlit', 'Supabase'],
     image: 'lab/gridlock.webp',
     live: 'https://gridlock-tic-tac-toe.streamlit.app/',
@@ -519,7 +519,7 @@ export const aboutText =
 export const credentials = [
   ['University of Nairobi', 'BSc Data Science'],
   ['IBM Quantum hardware', 'Qiskit Fall Fest Nairobi 2026, Challenge 07, run on the 156-qubit ibm_fez'],
-  ['FlyRank', 'Frontend AI Engineering Internship, 2026'],
+  ['Live products', 'FINWISE, CodeTrail, THE 14 and UnitVault, designed and built end to end'],
   ['In production', "Roy Ndung’u Foundation, Shee Digital and Bibo’s Crafts"],
 ];
 
